@@ -1,0 +1,12 @@
+# Only the static site (index.html, images/, favicons) and api/ are deployed.
+node_modules
+*.md
+*.ps1
+*.bat
+*.backup
+contact-form-*.json
+blackbox_mcp_settings.json
+render.yaml
+netlify.toml
+server.js
+.env*
