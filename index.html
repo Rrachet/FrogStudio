@@ -195,12 +195,12 @@ html,body{width:100%;max-width:100%;overflow-x:clip}*{min-width:0}iframe,video,i
         <p>Films and social cuts. Hover to preview with sound; open a film for the complete vertical frame.</p>
       </div>
       <div class="work-grid video-grid">
-        <article class="project video-project" data-kind="video"><div class="video-card"><video loop muted playsinline autoplay preload="auto" src="images/MASQUERADE.mp4"></video><div class="media-ui"><span class="mono">PLAY WITH SOUND</span><button type="button" class="fullscreen-video" aria-label="View Masquerade fullscreen">↗</button></div></div><div class="project-info"><span class="project-title">Masquerade</span><span class="project-type mono">Film / Campaign</span></div></article>
-        <article class="project video-project" data-kind="video"><div class="video-card"><video loop muted playsinline autoplay preload="auto" src="images/KELLY%20FUNG%20-%20LENOVO.mp4"></video><div class="media-ui"><span class="mono">PLAY WITH SOUND</span><button type="button" class="fullscreen-video" aria-label="View Lenovo / Kelly Fung fullscreen">↗</button></div></div><div class="project-info"><span class="project-title">Lenovo / Kelly Fung</span><span class="project-type mono">Branded Film</span></div></article>
-        <article class="project video-project" data-kind="video"><div class="video-card"><video loop muted playsinline autoplay preload="auto" src="images/Thrii.mp4"></video><div class="media-ui"><span class="mono">PLAY WITH SOUND</span><button type="button" class="fullscreen-video" aria-label="View Thrii fullscreen">↗</button></div></div><div class="project-info"><span class="project-title">Thrii</span><span class="project-type mono">Brand / Digital</span></div></article>
-        <article class="project video-project" data-kind="video"><div class="video-card"><video loop muted playsinline autoplay preload="auto" src="images/Recruitment.mp4"></video><div class="media-ui"><span class="mono">PLAY WITH SOUND</span><button type="button" class="fullscreen-video" aria-label="View Recruitment fullscreen">↗</button></div></div><div class="project-info"><span class="project-title">Recruitment</span><span class="project-type mono">Campaign / Content</span></div></article>
-        <article class="project video-project" data-kind="video"><div class="video-card"><video loop muted playsinline autoplay preload="auto" src="images/SRI%20CHARAN%20-%20STRIBE.mp4"></video><div class="media-ui"><span class="mono">PLAY WITH SOUND</span><button type="button" class="fullscreen-video" aria-label="View Stribe / Sri Charan fullscreen">↗</button></div></div><div class="project-info"><span class="project-title">Stribe / Sri Charan</span><span class="project-type mono">Film / Social</span></div></article>
-        <article class="project video-project" data-kind="video"><div class="video-card"><video loop muted playsinline autoplay preload="auto" src="images/RinaHindochashoot.mp4"></video><div class="media-ui"><span class="mono">PLAY WITH SOUND</span><button type="button" class="fullscreen-video" aria-label="View Rina Hindocha fullscreen">↗</button></div></div><div class="project-info"><span class="project-title">Rina Hindocha</span><span class="project-type mono">Editorial / Film</span></div></article>
+        <article class="project video-project" data-kind="video"><div class="video-card"><video loop muted playsinline preload="none" data-src="images/MASQUERADE.mp4"></video><div class="media-ui"><span class="mono">PLAY WITH SOUND</span><button type="button" class="fullscreen-video" aria-label="View Masquerade fullscreen">↗</button></div></div><div class="project-info"><span class="project-title">Masquerade</span><span class="project-type mono">Film / Campaign</span></div></article>
+        <article class="project video-project" data-kind="video"><div class="video-card"><video loop muted playsinline preload="none" data-src="images/KELLY%20FUNG%20-%20LENOVO.mp4"></video><div class="media-ui"><span class="mono">PLAY WITH SOUND</span><button type="button" class="fullscreen-video" aria-label="View Lenovo / Kelly Fung fullscreen">↗</button></div></div><div class="project-info"><span class="project-title">Lenovo / Kelly Fung</span><span class="project-type mono">Branded Film</span></div></article>
+        <article class="project video-project" data-kind="video"><div class="video-card"><video loop muted playsinline preload="none" data-src="images/Thrii.mp4"></video><div class="media-ui"><span class="mono">PLAY WITH SOUND</span><button type="button" class="fullscreen-video" aria-label="View Thrii fullscreen">↗</button></div></div><div class="project-info"><span class="project-title">Thrii</span><span class="project-type mono">Brand / Digital</span></div></article>
+        <article class="project video-project" data-kind="video"><div class="video-card"><video loop muted playsinline preload="none" data-src="images/Recruitment.mp4"></video><div class="media-ui"><span class="mono">PLAY WITH SOUND</span><button type="button" class="fullscreen-video" aria-label="View Recruitment fullscreen">↗</button></div></div><div class="project-info"><span class="project-title">Recruitment</span><span class="project-type mono">Campaign / Content</span></div></article>
+        <article class="project video-project" data-kind="video"><div class="video-card"><video loop muted playsinline preload="none" data-src="images/SRI%20CHARAN%20-%20STRIBE.mp4"></video><div class="media-ui"><span class="mono">PLAY WITH SOUND</span><button type="button" class="fullscreen-video" aria-label="View Stribe / Sri Charan fullscreen">↗</button></div></div><div class="project-info"><span class="project-title">Stribe / Sri Charan</span><span class="project-type mono">Film / Social</span></div></article>
+        <article class="project video-project" data-kind="video"><div class="video-card"><video loop muted playsinline preload="none" data-src="images/RinaHindochashoot.mp4"></video><div class="media-ui"><span class="mono">PLAY WITH SOUND</span><button type="button" class="fullscreen-video" aria-label="View Rina Hindocha fullscreen">↗</button></div></div><div class="project-info"><span class="project-title">Rina Hindocha</span><span class="project-type mono">Editorial / Film</span></div></article>
       </div>
     </div>
 
@@ -371,29 +371,32 @@ if (menu && mobile) {
 }
 
 // Things We Do media interactions
-// Mobile video previews: desktop hover already controls playback, but touch devices
-// have no hover state. Keep previews muted and play them while visible.
-if (matchMedia('(max-width:850px)').matches) {
-  const mobilePreviewVideos = document.querySelectorAll('.video-project video');
-  const previewObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      const v = entry.target;
-      if (entry.isIntersecting) {
-        v.muted = true;
-        v.play().catch(() => {});
-      } else {
-        v.pause();
-      }
-    });
-  }, { threshold: 0.15 }) : null;
-  mobilePreviewVideos.forEach(v => {
-    v.muted = true;
-    v.setAttribute('muted','');
-    v.setAttribute('autoplay','');
-    v.setAttribute('playsinline','');
-    v.setAttribute('preload','auto');
-    previewObserver ? previewObserver.observe(v) : v.play().catch(() => {});
-  });
+// Video previews: only download a clip when its card is near the viewport,
+// play it muted while visible and pause it when scrolled away. This keeps the
+// initial page load small instead of fetching every video up front.
+{
+  const previewVideos = document.querySelectorAll('.video-project video');
+  const ensureSrc = v => {
+    if (!v.getAttribute('src') && v.dataset.src) { v.src = v.dataset.src; v.preload = 'metadata'; }
+  };
+  if ('IntersectionObserver' in window) {
+    const loader = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { ensureSrc(entry.target); loader.unobserve(entry.target); }
+      });
+    }, { rootMargin: '300px 0px' });
+    const player = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const v = entry.target;
+        if (entry.isIntersecting) { ensureSrc(v); v.muted = true; v.play().catch(() => {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.15 });
+    previewVideos.forEach(v => { loader.observe(v); player.observe(v); });
+  } else {
+    previewVideos.forEach(v => { ensureSrc(v); v.play().catch(() => {}); });
+  }
+  window.__ensureVideoSrc = ensureSrc;
 }
 
 const videoProjects=document.querySelectorAll('.video-project');
@@ -401,6 +404,7 @@ videoProjects.forEach(project=>{
   const video=project.querySelector('video');
   if(!video) return;
   project.addEventListener('mouseenter',async()=>{
+    window.__ensureVideoSrc?.(video);
     video.currentTime=0;
     video.muted=false;
     try{ await video.play(); }
@@ -431,14 +435,14 @@ document.querySelectorAll('.fullscreen-video').forEach(btn=>{
   btn.addEventListener('click',e=>{
     e.stopPropagation();
     const video=btn.closest('.video-project')?.querySelector('video');
-    if(video) openVideoFullscreen(video.currentSrc||video.src);
+    if(video) openVideoFullscreen(video.currentSrc||video.src||video.dataset.src);
   });
 });
 document.querySelectorAll('.video-card').forEach(card=>{
   card.addEventListener('click',e=>{
     if(e.target.closest('.fullscreen-video')) return;
     const video=card.querySelector('video');
-    if(video) openVideoFullscreen(video.currentSrc||video.src);
+    if(video) openVideoFullscreen(video.currentSrc||video.src||video.dataset.src);
   });
 });
 document.querySelectorAll('.static-project .static-card').forEach(card=>{
