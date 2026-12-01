@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Frog Studios — an independent creative studio for brands, films, campaigns and digital experiences.">
 <title>Frog Studios — Creative Studio</title>
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.png" type="image/png" sizes="512x512"><link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.png" type="image/png" sizes="512x512"><link rel="apple-touch-icon" href="favicon.png">
 <style>
 :root{--orange:#ff9000;--orange-ink:#d97a00;--orange2:#ff6b32;--ink:#101010;--grey:#707070;--line:#dedbd5;--white:#fff;--black:#101010;--max:1480px;--bg:#fff;--text:#101010;--text-light:#707070;--border:#dedbd5;--card-bg:rgba(255,255,255,.78)}[data-theme="dark"]{--bg:#0a0a0a;--text:#f5f5f5;--text-light:#999;--border:#2a2a2a;--card-bg:rgba(20,20,20,.78);--orange-ink:#ff9000}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:88px}body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;transition:background .3s ease,color .3s ease}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit;background-color:transparent}img,video{display:block;max-width:100%}.container{width:min(var(--max),calc(100% - 48px));margin:auto}.mono{font:11px/1.2 "Courier New",monospace;text-transform:uppercase;letter-spacing:.09em}.orange{color:var(--orange)}
 header{height:84px;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:50;transition:border-color .3s ease,background .3s ease;backdrop-filter:blur(8px)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:13px;line-height:.85;letter-spacing:-.04em;flex-shrink:0}.brand-logo{display:block;width:auto;height:44px;object-fit:contain}.brand-logo-dark{display:none}[data-theme="dark"] .brand-logo-light{display:none}[data-theme="dark"] .brand-logo-dark{display:block}.links{display:flex;align-items:center;gap:34px;flex:1;justify-content:center;position:relative}.links a{font-size:12px;font-weight:700;transition:color .3s ease}.links a:hover{color:var(--orange-ink)}.links .cta{background:var(--orange);color:#111;padding:13px 17px;border-radius:999px;transition:transform .3s ease,box-shadow .3s ease}.links .cta:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(255,144,0,.35)}.jr{display:contents}@media(min-width:851px){.jr{--jr-gap:6px;--jr-h:34px;--jr-px:15px;display:inline-flex;align-items:center;gap:var(--jr-gap);padding:0 var(--jr-pad-x,14px)}.links a.jr-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;height:var(--jr-h);padding:0 var(--jr-px);border:1px solid var(--border);border-radius:999px;background:var(--bg);transform-origin:50% 50%;white-space:nowrap;backface-visibility:hidden;transition:background-color .25s ease,color .25s ease,border-color .25s ease}.links a.jr-chip:hover{color:var(--orange-ink);border-color:var(--orange)}.links a.jr-chip[aria-current]{background:var(--text);color:var(--bg);border-color:var(--text)}.links a.jr-chip[aria-current]:hover{color:var(--bg);border-color:var(--text)}.links a.jr-chip:focus-visible{outline:2px solid var(--orange-ink);outline-offset:3px}}@media(prefers-reduced-motion:reduce){.links a.jr-chip{transition:none}}.theme-toggle{background:0;border:1px solid var(--border);color:var(--text);width:40px;height:40px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .3s ease;margin-left:auto;flex-shrink:0}.theme-toggle:hover{background:var(--border);color:var(--orange-ink)}.menu{display:none;border:0;background:none;font-size:25px;flex-shrink:0;margin-left:8px}
@@ -479,8 +479,15 @@ form?.addEventListener('submit',async e=>{
     status.style.color='#111';
   }catch(error){
     console.error(error);
-    status.textContent='✕ We couldn’t send this right now. Please email hello@frogstudios.in.';
-    status.style.color='#8b0000';
+    // No mail server on static hosting (e.g. GitHub Pages): hand the brief to
+    // the visitor's own email app instead, pre-filled and addressed to us.
+    const lines=[['Name',data.name],['Company',data.company],['Phone',data.phone],['Email',data.email],['Service',data.project],['Budget',data.budget]]
+      .filter(([,v])=>v).map(([k,v])=>k+': '+v);
+    const body=lines.join('\n')+(data.message?'\n\n'+data.message:'');
+    const subject='New enquiry from '+(data.name||'the website');
+    location.href='mailto:frogstudiozz@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    status.textContent='Opening your email app to send the brief… If nothing opens, email frogstudiozz@gmail.com.';
+    status.style.color='#111';
   }
 });
 
