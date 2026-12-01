@@ -14,12 +14,13 @@ function leadHtml(s) {
   return `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
     <h2 style="color:#ff5a1f;border-bottom:2px solid #ff5a1f;padding-bottom:10px">New enquiry from the Frog Studios website</h2>
     <div style="margin:20px 0;line-height:1.8">
-      ${row('Name', s.name)}${row('Company', s.company)}${row('Contact number', s.phone)}
-      ${row('Email', s.email)}${row('Service needed', s.service)}${row('Budget', s.budget)}
+      ${row('Name', s.name)}${row('Email', s.email)}${row('Phone', s.phone)}
+      ${row('Brand / Business', s.brand)}${row('Industry', s.industry)}${row('Operating city', s.city)}
+      ${row('Services requested', s.services.join(', '))}${row('Estimated monthly budget', s.budget)}
     </div>
     <div style="background:#f5f5f5;padding:15px;border-left:4px solid #ff5a1f;margin:20px 0">
-      <h3 style="margin-top:0;color:#333">Message</h3>
-      <p style="margin:0;white-space:pre-wrap;word-wrap:break-word">${esc(s.message) || 'No message provided'}</p>
+      <h3 style="margin-top:0;color:#333">Strategic objectives</h3>
+      <p style="margin:0;white-space:pre-wrap;word-wrap:break-word">${esc(s.objectives) || 'Not provided'}</p>
     </div>
     <p style="font-size:12px;color:#666">Submitted ${esc(s.timestamp)}</p>
   </div>`;
@@ -32,18 +33,23 @@ module.exports = async (req, res) => {
   }
 
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+  const str = v => String(v == null ? '' : v).trim().slice(0, 4000);
+  const rawServices = Array.isArray(body.services) ? body.services : (body.services ? [body.services] : []);
   const submission = {
-    name: String(body.name || '').trim(),
-    company: String(body.company || '').trim(),
-    email: String(body.email || '').trim(),
-    phone: String(body.phone || '').trim(),
-    service: String(body.service || body.project || '').trim(),
-    budget: String(body.budget || '').trim(),
-    message: String(body.message || '').trim(),
+    name: str(body.name),
+    email: str(body.email),
+    phone: str(body.phone),
+    brand: str(body.brand || body.company),
+    industry: str(body.industry),
+    city: str(body.city),
+    objectives: str(body.objectives || body.message),
+    services: rawServices.map(str).filter(Boolean).slice(0, 20),
+    budget: str(body.budget),
     timestamp: new Date().toISOString()
   };
+  if (!submission.services.length && (body.service || body.project)) submission.services = [str(body.service || body.project)];
 
-  if (!submission.name || !submission.email || !submission.service) {
+  if (!submission.name || !submission.email || !submission.brand || !submission.services.length) {
     return res.status(400).json({ success: false, error: 'Please fill in all required fields' });
   }
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(submission.email)) {
@@ -65,7 +71,7 @@ module.exports = async (req, res) => {
       from: EMAIL_USER,
       to: EMAIL_TO,
       replyTo: submission.email,
-      subject: `New enquiry from ${submission.name}${submission.company ? ' (' + submission.company + ')' : ''}`,
+      subject: `New enquiry from ${submission.name} (${submission.brand})`,
       html: leadHtml(submission)
     });
   } catch (err) {
