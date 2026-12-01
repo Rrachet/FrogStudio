@@ -1,9 +1,26 @@
-# Frog Studios - optimized static homepage
+# Frog Studios - static site + one function for the contact form
 [build]
   publish = "."
+  command = ""
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["api/submit-form.js"]
+
+[[redirects]]
+  from = "/api/submit-form"
+  to = "/.netlify/functions/submit-form"
+  status = 200
+  force = true
 
 [[redirects]]
   from = "/main.html"
   to = "/index.html"
   status = 301
   force = true
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
