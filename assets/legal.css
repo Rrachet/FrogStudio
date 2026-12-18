@@ -6,8 +6,8 @@
 .legal nav a{text-decoration:none;padding:6px 10px;border-radius:8px;color:var(--muted)}
 .legal nav a:hover{background:var(--bg-2);color:var(--text)}
 .legal article{max-width:780px;font-size:15.5px;line-height:1.7}
-.legal article h2{font-size:22px;font-weight:900;letter-spacing:-.03em;margin:44px 0 10px;scroll-margin-top:96px;display:flex;gap:12px}
-.legal article h2 span{font:12px/2.2 "Courier New",monospace;color:var(--orange-ink)}
+.legal article h2{font-size:22px;font-weight:600;letter-spacing:-.03em;margin:44px 0 10px;scroll-margin-top:96px;display:flex;gap:12px}
+.legal article h2 span{font:500 14px/2.2 var(--font);color:var(--orange-ink)}
 .legal article p,.legal article li{margin-bottom:10px}
 .legal article ul,.legal article ol{padding-left:22px}
 .legal .summary{border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;padding:18px 20px;background:var(--card);margin:22px 0}
