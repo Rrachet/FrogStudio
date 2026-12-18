@@ -1,20 +1,40 @@
+# Render blueprint: the Spring Boot platform (API + website) as one Docker web service.
+# The database is Supabase Postgres. The platform keeps its tables in their own schema (DB_SCHEMA),
+# so it can share a Supabase project with other apps.
+#
+# DATABASE_URL: Supabase dashboard -> Connect -> "Session pooler" connection string, e.g.
+#   postgresql://postgres.<project-ref>:<db-password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require
+# Use the session pooler (port 5432): Render has no IPv6, so the direct db.<ref>.supabase.co host is
+# unreachable, and the transaction pooler (port 6543) breaks JDBC prepared statements.
 services:
   - type: web
     name: frog-studios
-    env: node
+    runtime: docker
     plan: starter
-    region: oregon
+    region: singapore
     repo: https://github.com/Rrachet/FrogStudio.git
     branch: main
-    buildCommand: npm install
-    startCommand: npm start
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
     autoDeploy: true
     envVars:
-      - key: GOOGLE_SHEET_URL
-        value: ""
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SCHEMA
+        value: frog
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
       - key: EMAIL_USER
-        value: ""
+        sync: false
       - key: EMAIL_PASSWORD
-        value: ""
+        sync: false
       - key: EMAIL_TO
-        value: ""
+        sync: false
+      - key: GOOGLE_SHEET_URL
+        sync: false

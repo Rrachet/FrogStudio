@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client login | Frog Studios</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/platform.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/platform.js"></script>
+<style>
+.login{min-height:calc(100svh - 72px);display:grid;grid-template-columns:1.1fr 1fr}
+.login-art{background:var(--text);color:var(--bg);padding:64px clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.login-art h1{font-size:clamp(48px,7vw,108px)}
+.login-art h1 em{color:var(--orange)}
+.login-art ul{list-style:none;display:grid;gap:12px;font-size:15px;max-width:460px}
+.login-art li{display:flex;gap:12px;border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent);padding-top:12px}
+.login-art li b{font:11px/1.9 "Courier New",monospace;color:var(--orange)}
+.login-art .bars{position:absolute;right:-20px;bottom:-20px;display:flex;gap:10px;align-items:flex-end;opacity:.14}
+.login-art .bars i{width:34px;background:var(--orange);border-radius:6px 6px 0 0}
+.login-form{display:grid;place-items:center;padding:48px 24px}
+.login-form form{width:min(420px,100%);display:grid;gap:16px}
+.login-form h2{font-size:34px;font-weight:900;letter-spacing:-.05em}
+@media(max-width:860px){.login{grid-template-columns:1fr}.login-art{min-height:auto;gap:40px}}
+</style>
+</head>
+<body>
+<main class="login">
+  <section class="login-art">
+    <div><span class="eyebrow" style="color:#bbb">Frog Studios Intelligence</span>
+      <h1 class="display" style="margin-top:20px">Your brand,<br><em>measured.</em></h1></div>
+    <ul>
+      <li><b>01</b>Live reach, views, engagement and leads across every channel</li>
+      <li><b>02</b>Post-by-post and idea-by-idea verdicts from your analyst</li>
+      <li><b>03</b>Insights and recommendations, written for you every week</li>
+    </ul>
+    <div class="bars" aria-hidden="true"><i style="height:80px"></i><i style="height:130px"></i><i style="height:110px"></i><i style="height:190px"></i><i style="height:160px"></i><i style="height:260px"></i></div>
+  </section>
+  <section class="login-form">
+    <form id="loginForm" novalidate>
+      <span class="eyebrow">Client &amp; team login</span>
+      <h2>Welcome back.</h2>
+      <label class="field"><span>Email</span><input class="input" type="email" name="email" autocomplete="username" required></label>
+      <label class="field"><span>Password</span><input class="input" type="password" name="password" autocomplete="current-password" required></label>
+      <div class="alert" id="err" role="alert" hidden></div>
+      <button class="btn orange" id="go" type="submit">Sign in →</button>
+      <p class="muted" style="font-size:13px">Accounts are set up by Frog Studios when you become a client. Not a client yet? <a href="/brand-dna.html">Start with a free Brand DNA report</a> or <a href="/index.html#contact">talk to us</a>.</p>
+    </form>
+  </section>
+</main>
+<script>
+(function () {
+  Frog.topbar('Login');
+  const u = Frog.session.user;
+  if (Frog.session.token && u) { location.replace(Frog.session.home(u)); return; }
+  const f = document.getElementById('loginForm'), err = document.getElementById('err'), go = document.getElementById('go');
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    err.hidden = true;
+    const body = { email: f.email.value.trim(), password: f.password.value };
+    if (!body.email || !body.password) { err.textContent = 'Enter your email and password.'; err.hidden = false; return; }
+    go.disabled = true; go.textContent = 'Signing in…';
+    try {
+      const res = await Frog.api('/api/auth/login', { body, auth: false });
+      Frog.session.set(res.token, res.user);
+      const next = new URLSearchParams(location.search).get('next');
+      location.href = next && next.startsWith('/') && !next.startsWith('//') ? next : Frog.session.home(res.user);
+    } catch (ex) { err.textContent = ex.message; err.hidden = false; }
+    finally { go.disabled = false; go.textContent = 'Sign in →'; }
+  });
+})();
+</script>
+</body>
+</html>

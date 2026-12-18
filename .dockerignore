@@ -1,0 +1,7 @@
+.git
+node_modules
+backend/target
+backend/data
+**/*.log
+.env
+.env.*

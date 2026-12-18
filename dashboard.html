@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard | Frog Studios</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/platform.css">
+<link rel="stylesheet" href="/assets/dashboard.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/platform.js"></script>
+<script src="/assets/dashboard-view.js"></script>
+</head>
+<body>
+<main class="dash">
+  <div class="wrap">
+    <div class="dash-head">
+      <div><span class="eyebrow" id="sub">Performance dashboard</span><h1 class="display" id="company" style="margin-top:12px">Loading…</h1></div>
+      <span class="spacer"></span>
+      <div class="tabs" role="tablist" aria-label="Date range" id="range">
+        <button role="tab" data-days="7" aria-selected="false">7 days</button>
+        <button role="tab" data-days="30" aria-selected="true">30 days</button>
+        <button role="tab" data-days="90" aria-selected="false">90 days</button>
+        <button role="tab" data-days="365" aria-selected="false">12 months</button>
+      </div>
+    </div>
+    <div class="alert" id="err" role="alert" hidden></div>
+    <div id="dash"><div class="kpis">
+      <div class="card kpi skeleton" style="height:112px"></div><div class="card kpi skeleton" style="height:112px"></div><div class="card kpi skeleton" style="height:112px"></div><div class="card kpi skeleton" style="height:112px"></div>
+    </div></div>
+  </div>
+</main>
+<script>
+(function () {
+  const user = Frog.requireRole('CLIENT');
+  if (!user) return;
+  Frog.topbar('Dashboard');
+  Frog.footer();
+  let days = 30;
+  async function load() {
+    try {
+      const d = await Frog.api('/api/client/dashboard?days=' + days);
+      document.getElementById('company').textContent = d.client.company;
+      document.getElementById('sub').textContent = 'Performance dashboard · ' + Frog.fmt.date(d.range.from) + ' to ' + Frog.fmt.date(d.range.to);
+      document.title = d.client.company + ' | Frog Studios';
+      FrogDash.render(document.getElementById('dash'), d);
+    } catch (e) { const el = document.getElementById('err'); el.textContent = e.message; el.hidden = false; }
+  }
+  document.querySelectorAll('#range button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#range button').forEach(x => x.setAttribute('aria-selected', x === b));
+    days = Number(b.dataset.days); load();
+  }));
+  load();
+})();
+</script>
+</body>
+</html>

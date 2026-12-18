@@ -18,3 +18,8 @@ Thumbs.db
 coverage/
 dist/
 build/
+
+# Java platform
+backend/target/
+backend/data/
+data/
