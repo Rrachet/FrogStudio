@@ -1,5 +1,4 @@
 /* Frog Studios platform: API client, session, theme, shared UI helpers. */
-const THEME_ICON = '<svg class="ti-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="ti-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 (function () {
   'use strict';
   const API = (window.FROG_API_BASE || '').replace(/\/$/, '');
@@ -12,7 +11,7 @@ const THEME_ICON = '<svg class="ti-moon" viewBox="0 0 24 24" width="18" height="
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     localStorage.setItem('theme', next);
-    document.querySelectorAll('[data-theme-toggle]').forEach(b => b.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'));
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => b.textContent = next === 'dark' ? '☀' : '☾');
     document.dispatchEvent(new CustomEvent('frog:theme'));
   }
 
@@ -80,7 +79,7 @@ const THEME_ICON = '<svg class="ti-moon" viewBox="0 0 24 24" width="18" height="
       + '<nav aria-label="Platform">' + links.map(([h, t]) => '<a href="' + h + '"' + (t === active ? ' aria-current="page"' : '') + '>' + t + '</a>').join('')
       + (u ? '' : '<a href="/login.html"' + (active === 'Login' ? ' aria-current="page"' : '') + '>Client login</a>') + '</nav>'
       + (u ? '<div class="who"><span class="muted">' + esc(u.name) + '</span><button class="btn ghost sm" data-logout>Sign out</button></div>' : '')
-      + '<button class="icon-btn" data-theme-toggle aria-label="' + (dark ? 'Switch to light theme' : 'Switch to dark theme') + '">' + THEME_ICON + '</button></div>';
+      + '<button class="icon-btn" data-theme-toggle aria-label="Toggle theme">' + (dark ? '☀' : '☾') + '</button></div>';
     document.body.prepend(el);
     el.querySelector('[data-theme-toggle]').addEventListener('click', toggleTheme);
     const lo = el.querySelector('[data-logout]');
