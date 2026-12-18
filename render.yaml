@@ -1,11 +1,11 @@
-# Render blueprint: Spring Boot platform (API + website) and a managed PostgreSQL database.
-databases:
-  - name: frog-db
-    plan: basic-256mb
-    region: singapore
-    databaseName: frog
-    user: frog
-
+# Render blueprint: the Spring Boot platform (API + website) as one Docker web service.
+# The database is Supabase Postgres. The platform keeps its tables in their own schema (DB_SCHEMA),
+# so it can share a Supabase project with other apps.
+#
+# DATABASE_URL: Supabase dashboard -> Connect -> "Session pooler" connection string, e.g.
+#   postgresql://postgres.<project-ref>:<db-password>@aws-0-<region>.pooler.supabase.com:5432/postgres?sslmode=require
+# Use the session pooler (port 5432): Render has no IPv6, so the direct db.<ref>.supabase.co host is
+# unreachable, and the transaction pooler (port 6543) breaks JDBC prepared statements.
 services:
   - type: web
     name: frog-studios
@@ -19,9 +19,9 @@ services:
     autoDeploy: true
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: frog-db
-          property: connectionString
+        sync: false
+      - key: DB_SCHEMA
+        value: frog
       - key: JWT_SECRET
         generateValue: true
       - key: ADMIN_EMAIL
