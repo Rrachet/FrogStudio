@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio console | Frog Studios</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/platform.css">
+<link rel="stylesheet" href="/assets/dashboard.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/platform.js"></script>
+<script src="/assets/dashboard-view.js"></script>
+<style>
+.console{display:grid;grid-template-columns:260px 1fr;gap:20px;margin-top:18px}
+@media(max-width:900px){.console{grid-template-columns:1fr}}
+.clist{display:grid;gap:6px;align-content:start}
+.clist button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer}
+.clist button[aria-current="true"]{border-color:var(--text);box-shadow:inset 3px 0 0 var(--orange)}
+.clist button b{display:block;font-size:14px}
+.clist button small{color:var(--muted);font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+@media(max-width:980px){.stats{grid-template-columns:repeat(2,1fr)}}
+.panel[hidden]{display:none}
+dialog.modal.wide{width:min(980px,calc(100% - 32px))}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:700px){.mgrid{grid-template-columns:repeat(2,1fr)}}
+pre.json{white-space:pre-wrap;font-size:12px;background:var(--bg-2);padding:12px;border-radius:10px;max-height:240px;overflow:auto}
+</style>
+</head>
+<body>
+<main class="dash">
+  <div class="wrap">
+    <div class="dash-head">
+      <div><span class="eyebrow" id="roleLabel">Studio console</span><h1 class="display" style="margin-top:12px">Studio <em>HQ.</em></h1></div>
+      <span class="spacer"></span>
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" data-tab="clients" aria-selected="true">Clients</button>
+        <button role="tab" data-tab="overview" data-admin hidden>Overview</button>
+        <button role="tab" data-tab="leads" data-admin hidden>Leads</button>
+        <button role="tab" data-tab="reports" data-admin hidden>Brand DNA reports</button>
+        <button role="tab" data-tab="team" data-admin hidden>Team &amp; accounts</button>
+      </div>
+    </div>
+    <div class="alert" id="err" role="alert" hidden></div>
+
+    <!-- clients -->
+    <section class="panel" data-panel="clients">
+      <div class="console">
+        <aside><div class="row" style="margin-bottom:10px"><span class="mono muted">Your clients</span></div><div class="clist" id="clientList"></div></aside>
+        <div>
+          <div class="row" style="margin-bottom:12px"><div><h2 id="clientName" style="font-size:28px;font-weight:900;letter-spacing:-.04em">Select a client</h2><div class="muted" id="clientMeta" style="font-size:13px"></div></div><span class="spacer"></span>
+            <div class="tabs" id="range"><button data-days="7" aria-selected="false">7d</button><button data-days="30" aria-selected="true">30d</button><button data-days="90" aria-selected="false">90d</button><button data-days="365" aria-selected="false">12m</button></div></div>
+          <div class="actions" id="clientActions" hidden>
+            <button class="btn orange sm" id="addContent">+ Log content or idea</button>
+            <button class="btn sm" id="addNote">+ Write insight</button>
+          </div>
+          <div id="clientDash"><div class="empty">Pick a client on the left to see their dashboard.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- admin: overview -->
+    <section class="panel" data-panel="overview" hidden><div class="stats" id="stats"></div></section>
+
+    <!-- admin: leads -->
+    <section class="panel" data-panel="leads" hidden>
+      <div class="card"><h3>Leads</h3><div class="sub">Contact form enquiries, Brand DNA reports and proposal requests</div><div class="table-wrap"><table class="t"><thead><tr><th>When</th><th>Source</th><th>Name</th><th>Company</th><th>Contact</th><th>Message</th><th>Status</th></tr></thead><tbody id="leadRows"></tbody></table></div></div>
+    </section>
+
+    <!-- admin: reports -->
+    <section class="panel" data-panel="reports" hidden>
+      <div class="card"><h3>Brand DNA reports</h3><div class="sub">Open a report to see the full studio draft. Unlocking shares that draft with the visitor at their report link.</div><div class="table-wrap"><table class="t"><thead><tr><th>When</th><th>Company</th><th>Contact</th><th>Industry</th><th class="num">Score</th><th>Archetype</th><th>Status</th><th></th></tr></thead><tbody id="reportRows"></tbody></table></div></div>
+    </section>
+
+    <!-- admin: team -->
+    <section class="panel" data-panel="team" hidden>
+      <div class="dgrid" style="margin-top:0">
+        <div class="card c8"><h3>Accounts</h3><div class="sub">Clients, analysts and admins</div><div class="table-wrap"><table class="t"><thead><tr><th>Name</th><th>Role</th><th>Company</th><th>Analyst</th><th>Last login</th><th>Status</th><th></th></tr></thead><tbody id="userRows"></tbody></table></div></div>
+        <div class="card c4"><h3>Create account</h3><div class="sub">Share the password with them securely. They can change it after signing in.</div>
+          <form id="userForm" style="display:grid;gap:12px">
+            <label class="field"><span>Role</span><select class="input" name="role"><option value="CLIENT">Client</option><option value="ANALYST">Analyst</option><option value="ADMIN">Admin</option></select></label>
+            <label class="field"><span>Full name</span><input class="input" name="name" required maxlength="120"></label>
+            <label class="field"><span>Email</span><input class="input" name="email" type="email" required maxlength="254"></label>
+            <label class="field"><span>Temporary password</span><input class="input" name="password" required minlength="10" maxlength="200"><small>At least 10 characters.</small></label>
+            <div data-client-only style="display:grid;gap:12px">
+              <label class="field"><span>Company</span><input class="input" name="company" maxlength="160"></label>
+              <label class="field"><span>Industry</span><input class="input" name="industry" maxlength="80"></label>
+              <label class="field"><span>Website</span><input class="input" name="website" maxlength="300"></label>
+              <label class="field"><span>Dedicated analyst</span><select class="input" name="analystId"></select></label>
+            </div>
+            <div class="alert" id="userMsg" hidden></div>
+            <button class="btn orange">Create account</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog class="modal" id="contentDlg">
+  <form id="contentForm">
+    <h3 id="contentDlgTitle">Log content</h3>
+    <label class="field"><span>Title</span><input class="input" name="title" required maxlength="200" placeholder="e.g. Diwali launch reel"></label>
+    <div class="grid3">
+      <label class="field"><span>Platform</span><select class="input" name="platform"></select></label>
+      <label class="field"><span>Format</span><select class="input" name="format"></select></label>
+      <label class="field"><span>Status</span><select class="input" name="status"></select></label>
+    </div>
+    <div class="grid2">
+      <label class="field"><span>Link</span><input class="input" name="url" maxlength="500" placeholder="https://"></label>
+      <label class="field"><span>Published on</span><input class="input" type="date" name="publishedOn"></label>
+    </div>
+    <label class="field"><span>Hypothesis / idea</span><textarea class="input" name="hypothesis" maxlength="1000" placeholder="What do we expect this to prove? (optional)"></textarea></label>
+    <label class="field"><span>Verdict</span><select class="input" name="verdict"></select></label>
+    <div class="alert" id="contentMsg" hidden></div>
+    <div class="row"><button type="button" class="btn ghost" data-close>Cancel</button><button type="button" class="btn ghost" id="deleteContent" hidden style="color:var(--bad)">Delete</button><span class="spacer"></span><button class="btn orange">Save</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal wide" id="metricsDlg">
+  <form id="metricsForm">
+    <h3 id="metricsTitle">Metrics</h3>
+    <p class="muted" style="font-size:13px">Enter the <b>lifetime totals</b> shown on the platform today (not the change since last time). Saving the same date again overwrites that day.</p>
+    <div class="mgrid">
+      <label class="field"><span>Date</span><input class="input" type="date" name="capturedOn" required></label>
+      <label class="field"><span>Impressions</span><input class="input" type="number" min="0" name="impressions"></label>
+      <label class="field"><span>Reach</span><input class="input" type="number" min="0" name="reach"></label>
+      <label class="field"><span>Views</span><input class="input" type="number" min="0" name="views"></label>
+      <label class="field"><span>Likes</span><input class="input" type="number" min="0" name="likes"></label>
+      <label class="field"><span>Comments</span><input class="input" type="number" min="0" name="comments"></label>
+      <label class="field"><span>Shares</span><input class="input" type="number" min="0" name="shares"></label>
+      <label class="field"><span>Saves</span><input class="input" type="number" min="0" name="saves"></label>
+      <label class="field"><span>Clicks</span><input class="input" type="number" min="0" name="clicks"></label>
+      <label class="field"><span>Leads</span><input class="input" type="number" min="0" name="leads"></label>
+      <label class="field"><span>Spend (₹)</span><input class="input" type="number" min="0" step="0.01" name="spend"></label>
+    </div>
+    <div class="alert" id="metricsMsg" hidden></div>
+    <div class="row"><button type="button" class="btn ghost" data-close>Close</button><button type="button" class="btn ghost" id="editContentBtn">Edit details</button><span class="spacer"></span><button class="btn orange">Save entry</button></div>
+    <div class="table-wrap" style="max-height:260px"><table class="t"><thead><tr><th>Date</th><th class="num">Impr.</th><th class="num">Reach</th><th class="num">Views</th><th class="num">Eng.</th><th class="num">Clicks</th><th class="num">Leads</th><th class="num">Spend</th><th></th></tr></thead><tbody id="historyRows"></tbody></table></div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="noteDlg">
+  <form id="noteForm">
+    <h3>Write for your client</h3>
+    <label class="field"><span>Type</span><select class="input" name="kind"><option value="INSIGHT">Insight</option><option value="RECOMMENDATION">Recommendation</option><option value="REPORT">Report</option><option value="ALERT">Alert</option></select></label>
+    <label class="field"><span>Title</span><input class="input" name="title" required maxlength="200"></label>
+    <label class="field"><span>Note</span><textarea class="input" name="body" required maxlength="8000" style="min-height:160px"></textarea></label>
+    <div class="alert" id="noteMsg" hidden></div>
+    <div class="row"><button type="button" class="btn ghost" data-close>Cancel</button><span class="spacer"></span><button class="btn orange">Publish to client</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal wide" id="reportDlg"><form method="dialog" id="reportBody"></form></dialog>
+
+<script src="/assets/console.js"></script>
+</body>
+</html>
