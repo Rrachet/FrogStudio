@@ -1,12 +1,59 @@
 # Frog Studios
 
-> A high-end studio website for Frog Studios with responsive UI, interactive portfolio experiences, lead capture, Google Sheets integration, optional email notifications, and a Node.js/Express backend.
+> A brand-building platform for Frog Studios. It combines the studio website, a free **Brand DNA** report generator, a **client intelligence dashboard** where clients track how their posts, videos and campaigns perform, and an **analyst & admin console**. The backend is a Java (Spring Boot) API and the frontend is plain JavaScript.
 
-[![Node.js](https://img.shields.io/badge/Backend-Node.js-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/API-Express-000000?logo=express&logoColor=white)](https://expressjs.com/)
+[![Java](https://img.shields.io/badge/Backend-Java%2021%20%2F%20Spring%20Boot-6DB33F?logo=springboot&logoColor=white)](backend/)
+[![PostgreSQL](https://img.shields.io/badge/DB-PostgreSQL-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## Overview
+## The platform
+
+| Area | Page | Who | What it does |
+|---|---|---|---|
+| Studio website | `index.html` | Everyone | Portfolio, services, contact form, and the Frog Platform section |
+| Brand DNA | `brand-dna.html` | Everyone (free) | Upload a logo and answer questions to get an archetype, colour psychology, personality map, voice guide, six-strand DNA score and quick wins. Brand Architecture and the full proposal stay locked behind **Contact Frog Studios** |
+| Client dashboard | `dashboard.html` | Clients | KPIs with period-over-period change, trend chart, platform breakdown, per-post performance, marketing-idea verdicts and analyst notes |
+| Studio console | `console.html` | Analysts, admins | Analysts log content and metrics and publish insights for their assigned clients. Admins also manage leads, Brand DNA reports (review the studio draft, then unlock it), accounts and analyst assignments |
+| Legal | `terms.html`, `privacy.html` | Everyone | Terms & Conditions and a Privacy Policy written for India (DPDP Act 2023) |
+
+### Quick start (Java platform)
+
+Requires Java 21 and Maven.
+
+```bash
+cd backend
+SEED_DEMO=true ADMIN_EMAIL=you@example.com ADMIN_PASSWORD=change-me-please mvn spring-boot:run
+```
+
+Open http://localhost:8080. With `SEED_DEMO=true` you can sign in as `client@demo.frogstudios.in`, `analyst@demo.frogstudios.in` or `admin@demo.frogstudios.in` (password `frog-demo-2026`). Data is stored in an H2 file under `backend/data/` unless `DATABASE_URL` points at PostgreSQL.
+
+Run the tests with `cd backend && mvn test`.
+
+### Deploying
+
+* **Render + Supabase (recommended):** `render.yaml` creates a Docker web service built from `Dockerfile`, which serves the site and the API from one origin. The database is Supabase Postgres: set `DATABASE_URL` to the project's **Session pooler** connection string (Supabase dashboard → Connect; port 5432, `?sslmode=require`). `DB_SCHEMA=frog` keeps every platform table in a `frog` schema, so the platform can share a Supabase project with other apps; Flyway creates the schema and tables on first start. Also set `ADMIN_EMAIL` and `ADMIN_PASSWORD`. `JWT_SECRET` is generated for you.
+* **Keeping the site on Netlify:** deploy the platform on Render as above, then uncomment the `/api/*` proxy in `netlify.toml`, so Brand DNA, login and the dashboards reach the Java API.
+
+All settings are documented in `.env.example` and `backend/src/main/resources/application.yml`.
+
+### API at a glance
+
+| Method & path | Access |
+|---|---|
+| `GET /api/brand-dna/options`, `POST /api/brand-dna`, `GET /api/brand-dna/{id}`, `POST /api/brand-dna/{id}/unlock` | Public (rate-limited) |
+| `POST /api/contact` (alias `/api/submit-form`) | Public (rate-limited) |
+| `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/password` | Login / signed-in |
+| `GET /api/client/dashboard?days=30` | Client (own data only) |
+| `/api/analyst/**`: clients, dashboards, content, metrics, notes | Analyst (assigned clients) or admin |
+| `/api/admin/**`: overview, users, leads, Brand DNA reports | Admin |
+
+---
+
+## Original website (Node/Express)
+
+The sections below describe the original static site and its optional Node contact-form service, which still work unchanged.
+
+### Overview
 
 Frog Studios is a conversion-focused studio website built around a bold visual identity, responsive layouts, animated sections, portfolio media, custom interactions, and a contact workflow.
 

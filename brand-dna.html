@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Brand DNA Report | Frog Studios</title>
+<meta name="description" content="Upload your logo, answer a few questions and get a free Brand DNA report: archetype, colour psychology, personality, voice and a DNA score. By Frog Studios, Hyderabad.">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/platform.css">
+<link rel="stylesheet" href="/assets/brand-dna.css">
+<script src="/assets/config.js"></script>
+<script src="/assets/platform.js"></script>
+</head>
+<body>
+<main>
+  <!-- ============ INTRO ============ -->
+  <section class="dna-hero" id="intro">
+    <div class="wrap">
+      <span class="eyebrow">Free tool · Takes about 3 minutes</span>
+      <h1 class="display">Decode your<br><em>Brand DNA.</em></h1>
+      <div class="dna-hero-grid">
+        <p class="lede">Upload your logo and tell us about your company. Our Brand DNA engine reads your colours, maps your personality to one of twelve brand archetypes and scores your brand on six strands, all in seconds.</p>
+        <ul class="dna-gets">
+          <li><b>01</b>Brand archetype &amp; personality map</li>
+          <li><b>02</b>Logo colour psychology &amp; legibility check</li>
+          <li><b>03</b>Six-strand DNA score with insights</li>
+          <li><b>04</b>Voice guide &amp; quick wins</li>
+        </ul>
+      </div>
+      <div class="helix" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ FORM ============ -->
+  <section class="dna-form-wrap" id="start">
+    <div class="wrap">
+      <ol class="steps" aria-label="Progress">
+        <li data-step-ind="1" class="on"><span>01</span>Your company</li>
+        <li data-step-ind="2"><span>02</span>Personality</li>
+        <li data-step-ind="3"><span>03</span>Logo &amp; contact</li>
+      </ol>
+
+      <form id="dnaForm" class="card dna-form" novalidate>
+        <input type="text" name="website_hp" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <fieldset data-step="1">
+          <legend class="sr">Your company</legend>
+          <div class="grid2">
+            <label class="field"><span>Company name *</span><input class="input" name="companyName" required maxlength="160" autocomplete="organization"></label>
+            <label class="field"><span>Industry *</span><select class="input" name="industry" required><option value="">Choose…</option></select></label>
+          </div>
+          <label class="field"><span>What does your company do? *</span><textarea class="input" name="description" required maxlength="1500" placeholder="e.g. We run modern chai cafés in Hyderabad serving single-origin teas with local snacks."></textarea></label>
+          <div class="grid2">
+            <label class="field"><span>Who is it for?</span><input class="input" name="audience" maxlength="600" placeholder="e.g. Young professionals who want a calm place to work"></label>
+            <label class="field"><span>Website</span><input class="input" name="website" maxlength="300" placeholder="yourbrand.com" inputmode="url"></label>
+          </div>
+          <label class="field"><span>What makes you different?</span><textarea class="input" name="differentiator" maxlength="800" placeholder="The one thing customers can't get from anyone else."></textarea></label>
+          <div class="grid3">
+            <label class="field"><span>Stage</span><select class="input" name="stage"><option value="">Choose…</option></select></label>
+            <label class="field"><span>Main goal right now</span><select class="input" name="goal"><option value="">Choose…</option></select></label>
+            <label class="field"><span>Products / services</span><select class="input" name="portfolio"><option value="">Choose…</option></select></label>
+          </div>
+          <div class="grid2">
+            <label class="field"><span>Top competitors</span><input class="input" name="competitors" maxlength="600" placeholder="Comma separated"></label>
+            <div class="field"><span>Do your offerings serve different audiences?</span>
+              <div class="seg"><label><input type="radio" name="separateAudiences" value="no" checked><span>Same audience</span></label><label><input type="radio" name="separateAudiences" value="yes"><span>Different audiences</span></label></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="2" hidden>
+          <legend class="sr">Personality</legend>
+          <div class="field"><span>Pick up to 3 core values</span><small>What would you never compromise on?</small>
+            <div class="chips" id="valueChips"></div>
+          </div>
+          <div class="field"><span>Where does your brand sit?</span><small>Drag each slider. The middle means "a bit of both".</small>
+            <div class="sliders" id="sliders"></div>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="3" hidden>
+          <legend class="sr">Logo and contact</legend>
+          <div class="field"><span>Your logo</span><small>PNG, JPG, WebP or SVG, up to 4 MB. Optional, but it powers the colour and coherence analysis.</small>
+            <label class="drop" id="drop">
+              <input type="file" name="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" class="sr" id="logoInput">
+              <img id="logoPreview" alt="" hidden>
+              <span id="dropText"><b>Drop your logo here</b> or click to browse</span>
+            </label>
+          </div>
+          <div class="grid3">
+            <label class="field"><span>Your name *</span><input class="input" name="contactName" required maxlength="120" autocomplete="name"></label>
+            <label class="field"><span>Work email *</span><input class="input" name="email" type="email" required maxlength="254" autocomplete="email"></label>
+            <label class="field"><span>Phone</span><input class="input" name="phone" maxlength="40" autocomplete="tel" inputmode="tel"></label>
+          </div>
+          <label class="consent"><input type="checkbox" name="consent" value="on" required> <span>I agree to the <a href="/terms.html" target="_blank">Terms</a> and <a href="/privacy.html" target="_blank">Privacy Policy</a>, and I'm happy for Frog Studios to contact me about my report.</span></label>
+        </fieldset>
+
+        <div class="alert" id="formError" role="alert" hidden></div>
+        <div class="row form-nav">
+          <button type="button" class="btn ghost" id="backBtn" hidden>← Back</button>
+          <span class="spacer"></span>
+          <span class="mono muted" id="stepLabel">Step 1 of 3</span>
+          <button type="button" class="btn" id="nextBtn">Continue →</button>
+          <button type="submit" class="btn orange" id="submitBtn" hidden>Generate my Brand DNA</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ LOADING ============ -->
+  <section class="dna-loading" id="loading" hidden aria-live="polite">
+    <div class="wrap"><div class="helix big" aria-hidden="true"></div><p class="mono" id="loadingText">Reading your logo…</p></div>
+  </section>
+
+  <!-- ============ REPORT ============ -->
+  <section class="report" id="report" hidden></section>
+</main>
+
+<dialog class="modal" id="unlockDialog">
+  <form method="dialog" id="unlockForm">
+    <span class="eyebrow">Full Brand DNA proposal</span>
+    <h3>Unlock your brand architecture</h3>
+    <p class="muted" style="font-size:14px">A Frog Studios strategist will review your report, run the deeper analysis and walk you through the complete proposal. No obligation.</p>
+    <div class="grid2">
+      <label class="field"><span>Name</span><input class="input" name="name" maxlength="120" placeholder="Same as on your report"></label>
+      <label class="field"><span>Email</span><input class="input" name="email" type="email" maxlength="254" placeholder="Same as on your report"></label>
+    </div>
+    <div class="grid2">
+      <label class="field"><span>Phone / WhatsApp</span><input class="input" name="phone" maxlength="40"></label>
+      <label class="field"><span>Best way to reach you</span><select class="input" name="preferredContact"><option>Email</option><option>Phone call</option><option>WhatsApp</option><option>Video call</option></select></label>
+    </div>
+    <label class="field"><span>Anything we should know?</span><textarea class="input" name="message" maxlength="2000" placeholder="Timelines, budget, what you're hoping to change…"></textarea></label>
+    <div class="alert" id="unlockMsg" hidden></div>
+    <div class="row"><button class="btn ghost" value="cancel" formnovalidate>Close</button><span class="spacer"></span><button class="btn orange" id="unlockSubmit" value="default">Contact Frog Studios</button></div>
+  </form>
+</dialog>
+
+<script src="/assets/brand-dna.js"></script>
+</body>
+</html>
