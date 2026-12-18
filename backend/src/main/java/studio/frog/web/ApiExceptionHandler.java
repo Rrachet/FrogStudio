@@ -42,6 +42,11 @@ public class ApiExceptionHandler {
     @ExceptionHandler(NoResourceFoundException.class)
     ResponseEntity<Map<String, Object>> missing() { return body(HttpStatus.NOT_FOUND, "Not found"); }
 
+    /** The browser went away mid-response (navigated off, cancelled a video): nothing to answer, nothing broken. */
+    @ExceptionHandler({org.apache.catalina.connector.ClientAbortException.class,
+            org.springframework.web.context.request.async.AsyncRequestNotUsableException.class})
+    void clientGone(Exception e) { log.debug("Client disconnected: {}", e.getMessage()); }
+
     @ExceptionHandler(Exception.class)
     ResponseEntity<Map<String, Object>> other(Exception e) {
         log.error("Unhandled error", e);
