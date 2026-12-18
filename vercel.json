@@ -16,6 +16,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/((?!submit-form$).*)",
+      "destination": "https://frog-studios.onrender.com/api/$1"
+    },
+    {
       "source": "/((?!api/|images/|favicon\\.).*)",
       "destination": "/index.html"
     }
