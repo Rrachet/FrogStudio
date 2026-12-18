@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:frogtest;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+frog:
+  jwt:
+    secret: test-secret-test-secret-test-secret-123
+  bootstrap:
+    admin-email: admin@test.frog
+    admin-password: admin-password-123
+    seed-demo: true
+  rate-limit:
+    brand-dna-per-hour: 1000
+    login-per-15min: 1000
+    leads-per-hour: 1000

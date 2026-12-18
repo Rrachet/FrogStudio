@@ -1,5 +1,32 @@
 # Frog Studios Architecture
 
+## Platform (current)
+
+```text
+ Browser: index.html · brand-dna.html · login.html · dashboard.html · console.html
+                 |  fetch /api/*  (JWT bearer token for signed-in pages)
+                 v
+ Spring Boot 3.5 / Java 21  (backend/)
+   ├─ security/    stateless JWT (HS256), roles CLIENT / ANALYST / ADMIN, BCrypt, rate limiting
+   ├─ dna/         LogoAnalyzer (palette via k-means; SVG colours parsed, never rendered)
+   │               BrandDnaEngine (archetypes, personality, six DNA strands, studio-only draft)
+   ├─ metrics/     DashboardService (cumulative snapshots -> period KPIs, trends, verdicts)
+   ├─ web/         REST controllers + access rules (analysts see only assigned clients)
+   └─ service/     team notifications (SMTP email, Google Sheets webhook)
+                 |
+                 v
+ PostgreSQL (Flyway migrations in backend/src/main/resources/db/migration)
+```
+
+* **Brand DNA.** Each report is stored with two JSON documents: the free public report, and a studio-only draft (architecture model, positioning, pillars, roadmap). The public endpoint returns the draft only after an admin sets the report to `UNLOCKED`. Report ids are random UUIDs, so a report link works as a private link.
+* **Metrics model.** Analysts record *lifetime-to-date* totals per content item per day (`metric_snapshot`). Period numbers are the difference between the totals at the end of the period and just before it starts. Days between snapshots are linearly interpolated.
+* **Serving.** The jar bundles the HTML, CSS and JS. Large portfolio media in `images/` is served from disk (`FROG_IMAGES_DIR`), and nothing else in the repository is exposed.
+
+---
+
+## Original site (legacy)
+
+
 ## System overview
 
 Frog Studios uses a lightweight frontend with an optional Express API for lead capture and notifications.

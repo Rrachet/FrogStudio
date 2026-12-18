@@ -14,6 +14,15 @@
   status = 200
   force = true
 
+# Brand DNA, logins and dashboards need the Java platform API (backend/). If the site stays on
+# Netlify, deploy the platform (e.g. on Render) and proxy the API through Netlify so the browser
+# sees one origin. Replace the host below, then uncomment:
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://frog-studios.onrender.com/api/:splat"
+#   status = 200
+#   force = true
+
 [[redirects]]
   from = "/main.html"
   to = "/index.html"

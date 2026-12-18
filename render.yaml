@@ -1,20 +1,40 @@
+# Render blueprint: Spring Boot platform (API + website) and a managed PostgreSQL database.
+databases:
+  - name: frog-db
+    plan: basic-256mb
+    region: singapore
+    databaseName: frog
+    user: frog
+
 services:
   - type: web
     name: frog-studios
-    env: node
+    runtime: docker
     plan: starter
-    region: oregon
+    region: singapore
     repo: https://github.com/Rrachet/FrogStudio.git
     branch: main
-    buildCommand: npm install
-    startCommand: npm start
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
     autoDeploy: true
     envVars:
-      - key: GOOGLE_SHEET_URL
-        value: ""
+      - key: DATABASE_URL
+        fromDatabase:
+          name: frog-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
       - key: EMAIL_USER
-        value: ""
+        sync: false
       - key: EMAIL_PASSWORD
-        value: ""
+        sync: false
       - key: EMAIL_TO
-        value: ""
+        sync: false
+      - key: GOOGLE_SHEET_URL
+        sync: false
