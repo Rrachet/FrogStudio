@@ -3,338 +3,335 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f3ee">
+<meta name="theme-color" content="#121211">
 <meta name="description" content="Frog Studios is an independent brand and content studio in Hyderabad. Brand identity, campaigns, film and websites for companies across India.">
 <title>Frog Studios — Brand &amp; Content Studio, Hyderabad</title>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.png" type="image/png" sizes="512x512"><link rel="apple-touch-icon" href="favicon.png">
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/vendor/lenis.css">
 <link rel="stylesheet" href="assets/home.css">
-<script>(function(d){try{d.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){}d.classList.add('js')})(document.documentElement)</script>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('frog-loaded'))document.documentElement.classList.add('no-loader')}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- Preloader: first visit in a session only -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-top"><span>Frog Studios</span><span>Brand &amp; content studio</span></div>
+  <div class="loader-word"><span>Hyderabad</span></div>
+  <div class="loader-count"><span id="loaderCount">0</span></div>
+  <div class="loader-bar"><i id="loaderBar"></i></div>
+</div>
+
+<!-- Cursor (pointer devices) -->
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-label" id="cursorLabel"></span></div>
+
 <header class="site-header" id="top">
-  <div class="wrap bar">
+  <div class="bar">
     <a class="logo" href="#top" aria-label="Frog Studios, home">
-      <img class="logo-light" src="images/logo-header-light.png" alt="Frog Studios" width="333" height="117">
-      <img class="logo-dark" src="images/logo-header-dark.png" alt="" aria-hidden="true" width="333" height="117">
+      <img class="logo-on-light" src="images/logo-header-light.png" alt="Frog Studios" width="333" height="117">
+      <img class="logo-on-dark" src="images/logo-header-dark.png" alt="" aria-hidden="true" width="333" height="117">
     </a>
     <nav class="nav" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#studio">Studio</a>
-      <a href="brand-dna.html">Brand DNA</a>
+      <a href="#work" data-hover>Work</a>
+      <a href="#services" data-hover>Services</a>
+      <a href="#studio" data-hover>Studio</a>
+      <a href="brand-dna.html" data-hover>Brand DNA</a>
+      <a href="login.html" data-hover>Client login</a>
     </nav>
-    <div class="bar-end">
-      <a class="nav-login" href="login.html">Client login</a>
-      <a class="btn btn-ink" href="#contact">Start a project</a>
-      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark theme"><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel"><span aria-hidden="true"></span></button>
-    </div>
-  </div>
-  <div class="menu-panel" id="menuPanel" hidden>
-    <nav class="wrap" aria-label="Menu">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#studio">Studio</a>
-      <a href="brand-dna.html">Brand DNA</a>
-      <a href="login.html">Client login</a>
-      <a href="#contact">Start a project</a>
-    </nav>
+    <a class="pill-btn header-cta" href="#contact" data-magnetic><span>Start a project</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn-label">Menu</span><span class="menu-btn-lines" aria-hidden="true"><i></i><i></i></span></button>
   </div>
 </header>
 
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="#work"><span>01</span>Work</a>
+    <a href="#services"><span>02</span>Services</a>
+    <a href="#studio"><span>03</span>Studio</a>
+    <a href="brand-dna.html"><span>04</span>Brand DNA</a>
+    <a href="login.html"><span>05</span>Client login</a>
+    <a href="#contact"><span>06</span>Start a project</a>
+  </nav>
+  <div class="menu-foot"><a href="mailto:frogstudiozz@gmail.com">frogstudiozz@gmail.com</a><span>Hyderabad, India</span></div>
+</div>
+
 <main id="main">
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker reveal">Independent brand &amp; content studio · Hyderabad</p>
-      <h1 class="hero-title reveal">Brand identity, campaigns and film for companies that want to be remembered.</h1>
-      <div class="hero-foot reveal">
-        <p>We work with founders, institutions and event brands across India, from the first strategy session to the final frame. One small team does the thinking and the making.</p>
-        <div class="hero-actions">
-          <a class="btn btn-ink" href="#contact">Start a project</a>
-          <a class="link-arrow" href="#work">See selected work</a>
-        </div>
+  <!-- 1. Hero -->
+  <section class="hero" data-theme="dark" id="hero">
+    <div class="trail" id="trail" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="hero-kicker" data-fade>Independent brand &amp; content studio — Hyderabad</p>
+      <h1 class="hero-title" aria-label="We make brands impossible to ignore.">
+        <span class="line" aria-hidden="true"><span>We make brands</span></span>
+        <span class="line" aria-hidden="true"><span><em>impossible</em></span></span>
+        <span class="line" aria-hidden="true"><span>to ignore.</span></span>
+      </h1>
+      <div class="hero-foot" data-fade>
+        <p>Brand identity, campaigns, film and websites for founders, institutions and event brands across India. One small team does the thinking and the making.</p>
+        <a class="pill-btn pill-accent" href="#contact" data-magnetic><span>Start a project</span></a>
       </div>
     </div>
-    <div class="wrap hero-reel reveal" aria-label="Recent work">
-      <figure class="tile">
-        <video muted loop playsinline preload="none" data-autoplay poster="images/posters/lenovo.webp" data-src="images/KELLY%20FUNG%20-%20LENOVO.mp4" aria-label="Women of Impact film with Kelly Fung, Lenovo"></video>
-        <figcaption>Women of Impact — Lenovo</figcaption>
-      </figure>
-      <figure class="tile">
-        <img src="images/WOI%20(26).png" alt="Women of Impact jury announcement poster" loading="eager" decoding="async">
-        <figcaption>Women of Impact — Jury</figcaption>
-      </figure>
-      <figure class="tile">
-        <video muted loop playsinline preload="none" data-autoplay poster="images/posters/masquerade.webp" data-src="images/MASQUERADE.mp4" aria-label="Masquerade campaign film"></video>
-        <figcaption>Masquerade — Campaign film</figcaption>
-      </figure>
-      <figure class="tile">
-        <img src="images/hero%20of%20hyderabad.webp" alt="Heroes of Hyderabad nominations poster" width="900" height="1125" decoding="async">
-        <figcaption>Heroes of Hyderabad</figcaption>
-      </figure>
+    <div class="hero-strip" aria-hidden="true"><div class="hero-strip-track" id="heroStrip"></div></div>
+    <div class="hero-meta" data-fade>
+      <span>Identity · Campaigns · Film · Digital</span>
+      <span class="scroll-cue">Scroll <i></i></span>
+      <span>Hyderabad <time id="clock">--:--</time> IST</span>
     </div>
   </section>
 
-  <!-- Clients -->
-  <section class="clients" aria-labelledby="clients-title">
-    <div class="wrap clients-row">
-      <h2 class="label" id="clients-title">Clients include</h2>
-      <ul class="logo-list">
-        <li><img src="images/client-logos/triumphs-of-talent.webp" alt="Triumphs of Talent" loading="lazy"></li>
-        <li><img src="images/client-logos/thrii.webp" alt="Thrii" loading="lazy"></li>
-        <li><img src="images/client-logos/touch-a-life-foundation.webp" alt="Touch a Life Foundation" loading="lazy"></li>
-        <li><img src="images/client-logos/primedesk.webp" alt="PrimeDesk" loading="lazy"></li>
-        <li><img src="images/images%20(1).png" alt="House of Makeup" loading="lazy"></li>
+  <!-- 2. Showreel -->
+  <section class="reel" data-theme="dark" aria-label="Showreel">
+    <div class="reel-frame" id="reelFrame" data-cursor="Play" role="button" tabindex="0" aria-label="Play the showreel">
+      <video id="reelVideo" muted loop playsinline preload="none" poster="images/posters/reel.webp" data-src="images/reel.mp4"></video>
+      <div class="reel-label"><span>Showreel</span><span>2026</span></div>
+    </div>
+  </section>
+
+  <!-- 3. Statement -->
+  <section class="statement" data-theme="light" aria-label="About Frog Studios">
+    <p class="eyebrow">The studio, in one paragraph</p>
+    <p class="statement-text" id="statement">Frog Studios is a small, independent team in Hyderabad. We build brand identities, run campaigns and make films for founders, institutions and event brands across India. We keep the team small on purpose, so the people you meet are the people who do the work, and we measure every piece of it.</p>
+  </section>
+
+  <!-- 4. Clients -->
+  <section class="clients" data-theme="light" aria-labelledby="clients-title">
+    <h2 class="eyebrow" id="clients-title">Clients include</h2>
+    <div class="marquee">
+      <ul class="marquee-track">
+        <li><img src="images/client-logos/triumphs-of-talent.webp" alt="Triumphs of Talent" loading="lazy" width="220" height="220"></li>
+        <li><img src="images/client-logos/thrii.webp" alt="Thrii" loading="lazy" width="220" height="220"></li>
+        <li><img src="images/client-logos/touch-a-life-foundation.webp" alt="Touch a Life Foundation" loading="lazy" width="220" height="140"></li>
+        <li><img src="images/client-logos/primedesk.webp" alt="PrimeDesk" loading="lazy" width="220" height="220"></li>
+        <li><img src="images/images%20(1).png" alt="House of Makeup" loading="lazy" width="447" height="447"></li>
+        <li class="word">Women of Impact</li>
+        <li class="word">Heroes of Hyderabad</li>
+        <li class="word">Student Tribe</li>
       </ul>
     </div>
   </section>
 
-  <!-- Selected work -->
-  <section class="section" id="work" aria-labelledby="work-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 class="h2" id="work-title">Selected work</h2>
-        <p class="lede">A few of the brands we have built and run, and what changed for them.</p>
-      </div>
-
-      <article class="case reveal">
-        <div class="case-media">
-          <img src="images/WOI%20(30).png" alt="Women of Impact Awards, Nominate Now campaign artwork" loading="lazy" decoding="async">
-          <img src="images/Nominating!!.webp" alt="Heroes of Hyderabad nominations campaign" loading="lazy" decoding="async" width="900" height="1599">
+  <!-- 5. Selected work: horizontal on desktop -->
+  <section class="work" data-theme="dark" id="work" aria-labelledby="work-title">
+    <div class="work-pin" id="workPin">
+      <div class="work-track" id="workTrack">
+        <div class="work-intro">
+          <p class="eyebrow">Selected work</p>
+          <h2 class="display" id="work-title"><span class="line"><span>Brands we</span></span><span class="line"><span>built and ran.</span></span></h2>
+          <p class="work-intro-copy">Five clients, what we made for them, and what changed.</p>
+          <div class="work-progress" aria-hidden="true"><i id="workProgress"></i></div>
         </div>
-        <div class="case-body">
-          <p class="label">Triumphs of Talent · Events &amp; awards</p>
-          <h3 class="h3">Women of Impact and Heroes of Hyderabad: two award properties, built as brands.</h3>
-          <p>We developed the visual system for each property, ran social across every event, produced the jury and nominee campaigns, and filmed the stories of the people being recognised.</p>
-          <dl class="stat">
-            <dt>Reach on event day</dt>
-            <dd><span class="from">25–30K</span> → 1.3M+</dd>
-          </dl>
-          <p class="tags">Brand building · Social · Film · Campaigns · Event content</p>
-          <a class="link-arrow" href="https://drive.google.com/drive/folders/12E40_6o5dgP4zG9T9ECByKmuXEVOKsCj" target="_blank" rel="noopener noreferrer">View the project files</a>
-        </div>
-      </article>
 
-      <article class="case case-flip reveal">
-        <div class="case-media">
-          <video muted loop playsinline preload="none" data-autoplay poster="images/posters/thrii.webp" data-src="images/Thrii.mp4" aria-label="Thrii brand film"></video>
-          <img src="images/Book%20a%20demo%20with%20thriii%20and%20pay%20a%20flat%20fee%20on%20any%20CTC..webp" alt="Thrii, Book a demo campaign creative" loading="lazy" decoding="async" width="900" height="1196">
-        </div>
-        <div class="case-body">
-          <p class="label">Thrii · Recruitment &amp; HR tech</p>
-          <h3 class="h3">A recruitment brand, built from nothing and taken to launch.</h3>
-          <p>We built Thrii's brand from scratch, ran its social and LinkedIn presence, and made the awareness campaigns that carried the product to its go-live.</p>
-          <dl class="stat">
-            <dt>At launch</dt>
-            <dd>100+ <span class="unit">first tickets sold</span></dd>
-          </dl>
-          <p class="tags">Brand identity · LinkedIn · Campaigns · Film</p>
-          <a class="link-arrow" href="https://drive.google.com/drive/folders/1p75O8ah-DVkysypvILlIiCQ8h5FdbA4S" target="_blank" rel="noopener noreferrer">View the project files</a>
-        </div>
-      </article>
-
-      <div class="results reveal">
-        <h3 class="label">More results</h3>
-        <ul class="results-list">
-          <li>
-            <img src="images/client-logos/touch-a-life-foundation.webp" alt="" loading="lazy">
-            <div><strong>Touch a Life Foundation</strong><span>Grew the NGO's social presence and reached more companies, supporters and opportunities.</span></div>
-            <p class="figure"><span class="from">3K</span> → 10K <small>Instagram community</small></p>
-          </li>
-          <li>
-            <img src="images/client-logos/primedesk.webp" alt="" loading="lazy">
-            <div><strong>PrimeDesk</strong><span>Established the brand identity and a sharper visual voice on Instagram.</span></div>
-            <p class="figure">From scratch <small>Identity + Instagram</small></p>
-          </li>
-          <li>
-            <img src="images/images%20(1).png" alt="" loading="lazy">
-            <div><strong>House of Makeup</strong><span>Built the first Makeup Artistry Awards season: shoots, statics and creative rollout.</span></div>
-            <p class="figure">Season one <small>Built from scratch</small></p>
-          </li>
-        </ul>
-        <p class="footnote">Figures are client and project results shared with us for portfolio use.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Archive: films, campaigns, websites -->
-  <section class="section section-alt" id="archive" aria-labelledby="archive-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 class="h2" id="archive-title">From the archive</h2>
-        <div class="tabs" role="tablist" aria-label="Archive">
-          <button role="tab" type="button" id="tab-films" aria-controls="panel-films" aria-selected="true">Films</button>
-          <button role="tab" type="button" id="tab-campaigns" aria-controls="panel-campaigns" aria-selected="false" tabindex="-1">Campaigns &amp; social</button>
-          <button role="tab" type="button" id="tab-web" aria-controls="panel-web" aria-selected="false" tabindex="-1">Websites</button>
-        </div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="panel-films" aria-labelledby="tab-films">
-        <p class="panel-note">Hover to preview. Open a film to watch it with sound.</p>
-        <div class="grid grid-films">
-          <button class="item" type="button" data-video="images/KELLY%20FUNG%20-%20LENOVO.mp4" data-title="Lenovo / Kelly Fung"><span class="media"><video muted loop playsinline preload="none" poster="images/posters/lenovo.webp" data-src="images/KELLY%20FUNG%20-%20LENOVO.mp4"></video></span><span class="cap"><strong>Lenovo / Kelly Fung</strong><span>Branded film</span></span></button>
-          <button class="item" type="button" data-video="images/MASQUERADE.mp4" data-title="Masquerade"><span class="media"><video muted loop playsinline preload="none" poster="images/posters/masquerade.webp" data-src="images/MASQUERADE.mp4"></video></span><span class="cap"><strong>Masquerade</strong><span>Campaign film</span></span></button>
-          <button class="item" type="button" data-video="images/SRI%20CHARAN%20-%20STRIBE.mp4" data-title="Student Tribe / Sri Charan"><span class="media"><video muted loop playsinline preload="none" poster="images/posters/stribe.webp" data-src="images/SRI%20CHARAN%20-%20STRIBE.mp4"></video></span><span class="cap"><strong>Student Tribe / Sri Charan</strong><span>Film · Social</span></span></button>
-          <button class="item" type="button" data-video="images/Thrii.mp4" data-title="Thrii"><span class="media"><video muted loop playsinline preload="none" poster="images/posters/thrii.webp" data-src="images/Thrii.mp4"></video></span><span class="cap"><strong>Thrii</strong><span>Brand film</span></span></button>
-          <button class="item" type="button" data-video="images/Recruitment.mp4" data-title="A Recruitment Story"><span class="media"><video muted loop playsinline preload="none" poster="images/posters/recruitment.webp" data-src="images/Recruitment.mp4"></video></span><span class="cap"><strong>A Recruitment Story</strong><span>Campaign · Content</span></span></button>
-          <button class="item" type="button" data-video="images/RinaHindochashoot.mp4" data-title="Rina Hindocha"><span class="media"><video muted loop playsinline preload="none" poster="images/posters/rina-hindocha.webp" data-src="images/RinaHindochashoot.mp4"></video></span><span class="cap"><strong>Rina Hindocha</strong><span>Editorial film</span></span></button>
-        </div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="panel-campaigns" aria-labelledby="tab-campaigns" hidden>
-        <p class="panel-note">Campaign artwork, social assets and personal brands. Select a piece to see it full size.</p>
-        <div class="grid grid-statics">
-          <button class="item" type="button" data-image="images/WOI%20(26).png"><span class="media"><img loading="lazy" src="images/WOI%20(26).png" alt="Women of Impact jury poster, Priya Priyadarshini"></span><span class="cap"><strong>Women of Impact</strong><span>Campaign</span></span></button>
-          <button class="item" type="button" data-image="images/WOI%20(28).png"><span class="media"><img loading="lazy" src="images/WOI%20(28).png" alt="International Women's Day campaign frame"></span><span class="cap"><strong>International Women's Day</strong><span>Campaign frames</span></span></button>
-          <button class="item" type="button" data-image="images/WOI%20(30).png"><span class="media"><img loading="lazy" src="images/WOI%20(30).png" alt="Women of Impact, Nominate Now artwork"></span><span class="cap"><strong>Nominate Now</strong><span>Art direction</span></span></button>
-          <button class="item" type="button" data-image="images/Book%20a%20demo%20with%20thriii%20and%20pay%20a%20flat%20fee%20on%20any%20CTC..webp"><span class="media"><img loading="lazy" src="images/Book%20a%20demo%20with%20thriii%20and%20pay%20a%20flat%20fee%20on%20any%20CTC..webp" alt="Thrii, Book a demo creative" width="900" height="1196"></span><span class="cap"><strong>Thrii — Book a demo</strong><span>Product campaign</span></span></button>
-          <button class="item" type="button" data-image="images/If%20you%20are%20driving%20change%20and%20making%20Impact%20(1).png"><span class="media"><img loading="lazy" src="images/If%20you%20are%20driving%20change%20and%20making%20Impact%20(1).png" alt="Heroes of Hyderabad, driving impact creative"></span><span class="cap"><strong>Driving Impact</strong><span>Campaign</span></span></button>
-          <button class="item" type="button" data-image="images/Nominating!!.webp"><span class="media"><img loading="lazy" src="images/Nominating!!.webp" alt="Heroes of Hyderabad nominations creative" width="900" height="1599"></span><span class="cap"><strong>Nominating</strong><span>Event campaign</span></span></button>
-          <button class="item" type="button" data-image="images/Open%20(1).png"><span class="media"><img loading="lazy" src="images/Open%20(1).png" alt="Heroes of Hyderabad, nominations open"></span><span class="cap"><strong>Nominations Open</strong><span>Social campaign</span></span></button>
-          <button class="item" type="button" data-image="images/PANEL%20DISCUSSION%20(3).png"><span class="media"><img loading="lazy" src="images/PANEL%20DISCUSSION%20(3).png" alt="Panel discussion event creative"></span><span class="cap"><strong>Panel Discussion</strong><span>Event creative</span></span></button>
-          <button class="item" type="button" data-image="images/Real%20conversations..%20Bigger%20impact.%20(2).png"><span class="media"><img loading="lazy" src="images/Real%20conversations..%20Bigger%20impact.%20(2).png" alt="The Recruiter Room event creative"></span><span class="cap"><strong>The Recruiter Room</strong><span>Campaign</span></span></button>
-          <button class="item" type="button" data-image="images/no%20fee%20%20no%20paid%20awards.webp"><span class="media"><img loading="lazy" src="images/no%20fee%20%20no%20paid%20awards.webp" alt="No fee, no paid awards campaign creative" width="900" height="1125"></span><span class="cap"><strong>No Fee. No Paid Awards.</strong><span>Campaign</span></span></button>
-          <button class="item" type="button" data-image="images/hero%20of%20hyderabad.webp"><span class="media"><img loading="lazy" src="images/hero%20of%20hyderabad.webp" alt="Heroes of Hyderabad campaign creative" width="900" height="1125"></span><span class="cap"><strong>Heroes of Hyderabad</strong><span>Event campaign</span></span></button>
-          <button class="item" type="button" data-image="images/www.heroesofhyderabad.com.webp"><span class="media"><img loading="lazy" src="images/www.heroesofhyderabad.com.webp" alt="Heroes of Hyderabad website announcement" width="900" height="1200"></span><span class="cap"><strong>Heroes of Hyderabad — Web</strong><span>Digital · Event</span></span></button>
-          <button class="item" type="button" data-image="images/AMJAD%20KHAN%20(1).png"><span class="media"><img loading="lazy" src="images/AMJAD%20KHAN%20(1).png" alt="Jury poster, Amjad Khan Patan"></span><span class="cap"><strong>Amjad Khan Patan</strong><span>Personal brand</span></span></button>
-          <button class="item" type="button" data-image="images/Rajesh%20Dhuddu%20(2).png"><span class="media"><img loading="lazy" src="images/Rajesh%20Dhuddu%20(2).png" alt="Jury poster, Dr. Rajesh Dhuddu"></span><span class="cap"><strong>Dr. Rajesh Dhuddu</strong><span>Personal brand</span></span></button>
-          <button class="item" type="button" data-image="images/SImar%20d%20singh%20(1).png"><span class="media"><img loading="lazy" src="images/SImar%20d%20singh%20(1).png" alt="Jury poster, Simar D Singh"></span><span class="cap"><strong>Simar D Singh</strong><span>Personal brand</span></span></button>
-          <button class="item" type="button" data-image="images/sravanti%20chekragari.webp"><span class="media"><img loading="lazy" src="images/sravanti%20chekragari.webp" alt="Jury poster, Sravanti Chekragari" width="900" height="1125"></span><span class="cap"><strong>Sravanti Chekragari</strong><span>Personal brand</span></span></button>
-        </div>
-      </div>
-
-      <div class="panel" role="tabpanel" id="panel-web" aria-labelledby="tab-web" hidden>
-        <p class="panel-note">Products and event platforms we designed and built. Each preview is the live site.</p>
-        <div class="grid grid-web">
-          <a class="site" href="https://aibot-amar-proj.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="site-frame"><iframe data-src="https://aibot-amar-proj.vercel.app/" title="AIBOT website preview" tabindex="-1" loading="lazy"></iframe></span><span class="cap"><strong>AIBOT</strong><span>AI product website</span></span></a>
-          <a class="site" href="https://frontend-amar-proj.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="site-frame"><iframe data-src="https://frontend-amar-proj.vercel.app/" title="LaunchPad website preview" tabindex="-1" loading="lazy"></iframe></span><span class="cap"><strong>LaunchPad</strong><span>Digital product</span></span></a>
-          <a class="site" href="https://indiainclusivesummit.vercel.app/" target="_blank" rel="noopener noreferrer"><span class="site-frame"><iframe data-src="https://indiainclusivesummit.vercel.app/" title="India Inclusion Summit website preview" tabindex="-1" loading="lazy"></iframe></span><span class="cap"><strong>India Inclusion Summit</strong><span>Event platform</span></span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services -->
-  <section class="section" id="services" aria-labelledby="services-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 class="h2" id="services-title">What we do</h2>
-        <p class="lede">Strategy, design, film and digital under one roof, so the brand, its content and its website come out as one system.</p>
-      </div>
-      <ol class="services reveal">
-        <li>
-          <span class="num">01</span>
-          <h3>Brand strategy &amp; identity</h3>
-          <p>Positioning, naming, visual identity and the guidelines that keep it consistent.</p>
-          <ul><li>Brand DNA &amp; positioning</li><li>Naming &amp; messaging</li><li>Logo &amp; visual identity</li><li>Brand guidelines</li></ul>
-        </li>
-        <li>
-          <span class="num">02</span>
-          <h3>Campaigns &amp; social</h3>
-          <p>Launch concepts and always-on content that give people a reason to pay attention.</p>
-          <ul><li>Campaign concepts</li><li>Social media management</li><li>Event branding</li><li>LinkedIn &amp; personal brands</li></ul>
-        </li>
-        <li>
-          <span class="num">03</span>
-          <h3>Film &amp; photography</h3>
-          <p>Brand films, interviews and reels, from the shoot to the final edit.</p>
-          <ul><li>Brand &amp; event films</li><li>Interviews &amp; reels</li><li>Photo shoots</li><li>Post-production</li></ul>
-        </li>
-        <li>
-          <span class="num">04</span>
-          <h3>Websites &amp; digital</h3>
-          <p>Sites, landing pages and event platforms that are fast, clear and easy to update.</p>
-          <ul><li>Brand websites</li><li>Landing pages</li><li>Event platforms</li><li>Product sites</li></ul>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- Process -->
-  <section class="section section-alt" aria-labelledby="process-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 class="h2" id="process-title">How a project runs</h2>
-        <p class="lede">Every engagement follows the same four stages, whether it is a single campaign or a full rebrand.</p>
-      </div>
-      <ol class="steps reveal">
-        <li><span class="num">01</span><h3>Decode</h3><p>We audit where the brand stands today: audience, competitors, and what it is actually saying.</p></li>
-        <li><span class="num">02</span><h3>Architect</h3><p>Positioning, brand architecture and the identity system, agreed before anything is produced.</p></li>
-        <li><span class="num">03</span><h3>Create</h3><p>Content, campaigns, films and websites, made by the same team that wrote the strategy.</p></li>
-        <li><span class="num">04</span><h3>Measure</h3><p>A live dashboard and a dedicated analyst report what is working, every week.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- Tools for clients -->
-  <section class="section" id="tools" aria-labelledby="tools-title">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 class="h2" id="tools-title">Tools for our clients</h2>
-        <p class="lede">Two things we built so working with us is clearer, before and after you sign.</p>
-      </div>
-      <div class="tools reveal">
-        <article class="tool">
-          <div class="tool-sample" aria-hidden="true">
-            <div class="sample-row"><span>Archetype</span><strong>The Creator</strong></div>
-            <div class="sample-row"><span>Palette</span><span class="swatches"><i style="background:#ff9000"></i><i style="background:#141414"></i><i style="background:#f5f3ee"></i><i style="background:#4b6b5d"></i></span></div>
-            <div class="sample-row"><span>DNA score</span><strong>77 / 100</strong></div>
+        <article class="wcard" data-cursor="View">
+          <a class="wcard-link" href="https://drive.google.com/drive/folders/12E40_6o5dgP4zG9T9ECByKmuXEVOKsCj" target="_blank" rel="noopener noreferrer" aria-label="Triumphs of Talent project files"></a>
+          <div class="wcard-media"><img src="images/WOI%20(30).png" alt="Women of Impact Awards, Nominate Now artwork" loading="lazy" decoding="async" width="1080" height="1350"></div>
+          <div class="wcard-body">
+            <p class="wcard-meta"><span>01</span><span>Events &amp; awards</span></p>
+            <h3>Triumphs of Talent</h3>
+            <p>Women of Impact and Heroes of Hyderabad, built as brands: visual systems, social across every event, jury campaigns and films.</p>
+            <p class="wcard-stat"><span class="from">25–30K</span> → 1.3M+<small>Reach on event day</small></p>
           </div>
-          <p class="label">Free · about 3 minutes</p>
-          <h3 class="h3">Brand DNA report</h3>
-          <p>Upload your logo and answer a few questions. You get your brand archetype, the read on your colours and personality, and a score across six strands. The full brand architecture comes with a proposal from the studio.</p>
-          <a class="btn btn-ink" href="brand-dna.html">Get your Brand DNA</a>
         </article>
-        <article class="tool">
-          <div class="tool-sample" aria-hidden="true">
-            <div class="sample-row"><span>Reach, last 30 days</span><strong>50.9K</strong></div>
-            <div class="sample-row"><span>Engagement rate</span><strong>3.7%</strong></div>
-            <div class="sample-row"><span>Leads</span><strong>64</strong></div>
+
+        <article class="wcard" data-cursor="View">
+          <a class="wcard-link" href="https://drive.google.com/drive/folders/1p75O8ah-DVkysypvILlIiCQ8h5FdbA4S" target="_blank" rel="noopener noreferrer" aria-label="Thrii project files"></a>
+          <div class="wcard-media"><video muted loop playsinline preload="none" data-autoplay poster="images/posters/thrii.webp" data-src="images/Thrii.mp4"></video></div>
+          <div class="wcard-body">
+            <p class="wcard-meta"><span>02</span><span>Recruitment &amp; HR tech</span></p>
+            <h3>Thrii</h3>
+            <p>A recruitment brand built from nothing: identity, social and LinkedIn, and the awareness campaigns that carried it to launch.</p>
+            <p class="wcard-stat">100+<small>First tickets sold</small></p>
           </div>
-          <p class="label">For retained clients</p>
-          <h3 class="h3">Client dashboard</h3>
-          <p>Every post, video and campaign we ship is tracked in one private dashboard: reach, engagement, leads and cost per lead, with notes from the analyst assigned to your account.</p>
-          <a class="btn btn-line" href="login.html">Client login</a>
+        </article>
+
+        <article class="wcard" data-cursor="View">
+          <a class="wcard-link" href="https://drive.google.com/drive/folders/1y25KT_T9KvYMBSE8chirsfz_SvCtlg-U" target="_blank" rel="noopener noreferrer" aria-label="Touch a Life Foundation project files"></a>
+          <div class="wcard-media wcard-logo" style="--tint:#eef3e4"><img src="images/client-logos/touch-a-life-foundation.webp" alt="Touch a Life Foundation logo" loading="lazy" width="220" height="140"></div>
+          <div class="wcard-body">
+            <p class="wcard-meta"><span>03</span><span>NGO &amp; social impact</span></p>
+            <h3>Touch a Life Foundation</h3>
+            <p>Grew the NGO's social presence and helped it reach more companies, supporters and opportunities.</p>
+            <p class="wcard-stat"><span class="from">3K</span> → 10K<small>Instagram community</small></p>
+          </div>
+        </article>
+
+        <article class="wcard" data-cursor="View">
+          <div class="wcard-media wcard-logo" style="--tint:#f1efe9"><img src="images/client-logos/primedesk.webp" alt="PrimeDesk logo" loading="lazy" width="220" height="220"></div>
+          <div class="wcard-body">
+            <p class="wcard-meta"><span>04</span><span>Real estate &amp; workspaces</span></p>
+            <h3>PrimeDesk</h3>
+            <p>Established the brand identity and a sharper visual voice on Instagram, from the ground up.</p>
+            <p class="wcard-stat">From scratch<small>Identity + Instagram</small></p>
+          </div>
+        </article>
+
+        <article class="wcard" data-cursor="View">
+          <a class="wcard-link" href="https://drive.google.com/drive/folders/1DcL9GkvdpYbn5dihGwYjr-R2yaoVbdMu?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="House of Makeup project files"></a>
+          <div class="wcard-media wcard-logo" style="--tint:#f6efe4"><img src="images/images%20(1).png" alt="House of Makeup logo" loading="lazy" width="447" height="447"></div>
+          <div class="wcard-body">
+            <p class="wcard-meta"><span>05</span><span>Beauty</span></p>
+            <h3>House of Makeup</h3>
+            <p>Built the first Makeup Artistry Awards season: shoots, statics and the creative rollout.</p>
+            <p class="wcard-stat">Season one<small>Built from scratch</small></p>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Studio -->
-  <section class="section section-alt" id="studio" aria-labelledby="studio-title">
-    <div class="wrap studio">
-      <div class="studio-mark reveal">
-        <img src="images/studio-mark.webp" alt="Frog Studios logo" width="1000" height="1000" loading="lazy" decoding="async">
+  <!-- 6. Numbers -->
+  <section class="numbers" data-theme="accent" aria-labelledby="numbers-title">
+    <h2 class="eyebrow" id="numbers-title">What changed for clients</h2>
+    <ul class="numbers-list">
+      <li><strong><span data-count="1.3" data-decimals="1">1.3</span>M+</strong><span>Reach on event day for Triumphs of Talent, up from 25–30K.</span></li>
+      <li><strong><span data-count="10">10</span>K</strong><span>Instagram community for Touch a Life Foundation, up from 3K.</span></li>
+      <li><strong><span data-count="100">100</span>+</strong><span>First tickets sold at Thrii's launch.</span></li>
+    </ul>
+    <p class="footnote">Client and project results shared with us for portfolio use.</p>
+  </section>
+
+  <!-- 7. Services -->
+  <section class="services" data-theme="light" id="services" aria-labelledby="services-title">
+    <div class="section-top">
+      <p class="eyebrow">Services</p>
+      <h2 class="display" id="services-title"><span class="line"><span>What we do,</span></span><span class="line"><span>under one roof.</span></span></h2>
+    </div>
+    <div class="svc-float" id="svcFloat" aria-hidden="true"><img alt="" id="svcFloatImg"></div>
+    <ol class="svc-list">
+      <li class="svc" data-img="images/trail/03.webp">
+        <button type="button" class="svc-head" aria-expanded="false"><span class="svc-num">01</span><span class="svc-name">Brand strategy &amp; identity</span><span class="svc-plus" aria-hidden="true"></span></button>
+        <div class="svc-body"><div><p>Positioning, naming, visual identity and the guidelines that keep it consistent.</p><ul><li>Brand DNA &amp; positioning</li><li>Naming &amp; messaging</li><li>Logo &amp; visual identity</li><li>Brand guidelines</li></ul></div></div>
+      </li>
+      <li class="svc" data-img="images/trail/07.webp">
+        <button type="button" class="svc-head" aria-expanded="false"><span class="svc-num">02</span><span class="svc-name">Campaigns &amp; social</span><span class="svc-plus" aria-hidden="true"></span></button>
+        <div class="svc-body"><div><p>Launch concepts and always-on content that give people a reason to pay attention.</p><ul><li>Campaign concepts</li><li>Social media management</li><li>Event branding</li><li>LinkedIn &amp; personal brands</li></ul></div></div>
+      </li>
+      <li class="svc" data-img="images/posters/lenovo.webp">
+        <button type="button" class="svc-head" aria-expanded="false"><span class="svc-num">03</span><span class="svc-name">Film &amp; photography</span><span class="svc-plus" aria-hidden="true"></span></button>
+        <div class="svc-body"><div><p>Brand films, interviews and reels, from the shoot to the final edit.</p><ul><li>Brand &amp; event films</li><li>Interviews &amp; reels</li><li>Photo shoots</li><li>Post-production</li></ul></div></div>
+      </li>
+      <li class="svc" data-img="images/trail/16.webp">
+        <button type="button" class="svc-head" aria-expanded="false"><span class="svc-num">04</span><span class="svc-name">Websites &amp; digital</span><span class="svc-plus" aria-hidden="true"></span></button>
+        <div class="svc-body"><div><p>Sites, landing pages and event platforms that are fast, clear and easy to update.</p><ul><li>Brand websites</li><li>Landing pages</li><li>Event platforms</li><li>Product sites</li></ul></div></div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 8. Archive -->
+  <section class="archive" data-theme="dark" id="archive" aria-labelledby="archive-title">
+    <div class="section-top">
+      <p class="eyebrow">From the archive</p>
+      <h2 class="display" id="archive-title"><span class="line"><span>Films, campaigns</span></span><span class="line"><span>and websites.</span></span></h2>
+    </div>
+
+    <h3 class="sub-title">Films</h3>
+    <div class="films">
+      <button class="film" type="button" data-video="images/KELLY%20FUNG%20-%20LENOVO.mp4" data-cursor="Play"><span class="film-media"><video muted loop playsinline preload="none" poster="images/posters/lenovo.webp" data-src="images/KELLY%20FUNG%20-%20LENOVO.mp4"></video></span><span class="cap"><strong>Lenovo / Kelly Fung</strong><span>Branded film</span></span></button>
+      <button class="film" type="button" data-video="images/MASQUERADE.mp4" data-cursor="Play"><span class="film-media"><video muted loop playsinline preload="none" poster="images/posters/masquerade.webp" data-src="images/MASQUERADE.mp4"></video></span><span class="cap"><strong>Masquerade</strong><span>Campaign film</span></span></button>
+      <button class="film" type="button" data-video="images/SRI%20CHARAN%20-%20STRIBE.mp4" data-cursor="Play"><span class="film-media"><video muted loop playsinline preload="none" poster="images/posters/stribe.webp" data-src="images/SRI%20CHARAN%20-%20STRIBE.mp4"></video></span><span class="cap"><strong>Student Tribe / Sri Charan</strong><span>Film · Social</span></span></button>
+      <button class="film" type="button" data-video="images/Thrii.mp4" data-cursor="Play"><span class="film-media"><video muted loop playsinline preload="none" poster="images/posters/thrii.webp" data-src="images/Thrii.mp4"></video></span><span class="cap"><strong>Thrii</strong><span>Brand film</span></span></button>
+      <button class="film" type="button" data-video="images/Recruitment.mp4" data-cursor="Play"><span class="film-media"><video muted loop playsinline preload="none" poster="images/posters/recruitment.webp" data-src="images/Recruitment.mp4"></video></span><span class="cap"><strong>A Recruitment Story</strong><span>Campaign · Content</span></span></button>
+      <button class="film" type="button" data-video="images/RinaHindochashoot.mp4" data-cursor="Play"><span class="film-media"><video muted loop playsinline preload="none" poster="images/posters/rina-hindocha.webp" data-src="images/RinaHindochashoot.mp4"></video></span><span class="cap"><strong>Rina Hindocha</strong><span>Editorial film</span></span></button>
+    </div>
+
+    <h3 class="sub-title">Campaigns &amp; social</h3>
+    <div class="masonry" id="masonry">
+      <div class="col" data-speed="-6">
+        <button class="piece" type="button" data-image="images/WOI%20(26).png" data-cursor="View"><img loading="lazy" src="images/WOI%20(26).png" alt="Women of Impact jury poster, Priya Priyadarshini" width="1080" height="1350"><span class="cap"><strong>Women of Impact</strong><span>Campaign</span></span></button>
+        <button class="piece" type="button" data-image="images/Book%20a%20demo%20with%20thriii%20and%20pay%20a%20flat%20fee%20on%20any%20CTC..webp" data-cursor="View"><img loading="lazy" src="images/Book%20a%20demo%20with%20thriii%20and%20pay%20a%20flat%20fee%20on%20any%20CTC..webp" alt="Thrii, Book a demo creative" width="900" height="1196"><span class="cap"><strong>Thrii — Book a demo</strong><span>Product campaign</span></span></button>
+        <button class="piece" type="button" data-image="images/PANEL%20DISCUSSION%20(3).png" data-cursor="View"><img loading="lazy" src="images/PANEL%20DISCUSSION%20(3).png" alt="Panel discussion event creative" width="1122" height="1402"><span class="cap"><strong>Panel Discussion</strong><span>Event creative</span></span></button>
+        <button class="piece" type="button" data-image="images/AMJAD%20KHAN%20(1).png" data-cursor="View"><img loading="lazy" src="images/AMJAD%20KHAN%20(1).png" alt="Jury poster, Amjad Khan Patan" width="1080" height="1350"><span class="cap"><strong>Amjad Khan Patan</strong><span>Personal brand</span></span></button>
       </div>
-      <div class="studio-copy reveal">
-        <h2 class="h2" id="studio-title">The studio</h2>
-        <p class="lede">Frog Studios is a small, independent team in Hyderabad. We keep it small on purpose: the people you meet in the first call are the people who do the work.</p>
-        <dl class="facts">
-          <div><dt>Based in</dt><dd>Hyderabad, India</dd></div>
-          <div><dt>Working with</dt><dd>Clients across India, and wherever the right brief is</dd></div>
-          <div><dt>Founder</dt><dd>Amarnath Mishra</dd></div>
-          <div><dt>Co-founder</dt><dd>Payal Choudhary</dd></div>
-        </dl>
+      <div class="col" data-speed="8">
+        <button class="piece" type="button" data-image="images/WOI%20(28).png" data-cursor="View"><img loading="lazy" src="images/WOI%20(28).png" alt="International Women's Day campaign frame" width="1080" height="1350"><span class="cap"><strong>International Women's Day</strong><span>Campaign frames</span></span></button>
+        <button class="piece" type="button" data-image="images/Nominating!!.webp" data-cursor="View"><img loading="lazy" src="images/Nominating!!.webp" alt="Heroes of Hyderabad nominations creative" width="900" height="1599"><span class="cap"><strong>Nominating</strong><span>Event campaign</span></span></button>
+        <button class="piece" type="button" data-image="images/Real%20conversations..%20Bigger%20impact.%20(2).png" data-cursor="View"><img loading="lazy" src="images/Real%20conversations..%20Bigger%20impact.%20(2).png" alt="The Recruiter Room event creative" width="1122" height="1402"><span class="cap"><strong>The Recruiter Room</strong><span>Campaign</span></span></button>
+        <button class="piece" type="button" data-image="images/Rajesh%20Dhuddu%20(2).png" data-cursor="View"><img loading="lazy" src="images/Rajesh%20Dhuddu%20(2).png" alt="Jury poster, Dr. Rajesh Dhuddu" width="1080" height="1350"><span class="cap"><strong>Dr. Rajesh Dhuddu</strong><span>Personal brand</span></span></button>
       </div>
+      <div class="col" data-speed="-3">
+        <button class="piece" type="button" data-image="images/WOI%20(30).png" data-cursor="View"><img loading="lazy" src="images/WOI%20(30).png" alt="Women of Impact, Nominate Now artwork" width="1080" height="1350"><span class="cap"><strong>Nominate Now</strong><span>Art direction</span></span></button>
+        <button class="piece" type="button" data-image="images/Open%20(1).png" data-cursor="View"><img loading="lazy" src="images/Open%20(1).png" alt="Heroes of Hyderabad, nominations open" width="1122" height="1402"><span class="cap"><strong>Nominations Open</strong><span>Social campaign</span></span></button>
+        <button class="piece" type="button" data-image="images/no%20fee%20%20no%20paid%20awards.webp" data-cursor="View"><img loading="lazy" src="images/no%20fee%20%20no%20paid%20awards.webp" alt="No fee, no paid awards campaign creative" width="900" height="1125"><span class="cap"><strong>No Fee. No Paid Awards.</strong><span>Campaign</span></span></button>
+        <button class="piece" type="button" data-image="images/SImar%20d%20singh%20(1).png" data-cursor="View"><img loading="lazy" src="images/SImar%20d%20singh%20(1).png" alt="Jury poster, Simar D Singh" width="1080" height="1350"><span class="cap"><strong>Simar D Singh</strong><span>Personal brand</span></span></button>
+      </div>
+      <div class="col" data-speed="10">
+        <button class="piece" type="button" data-image="images/hero%20of%20hyderabad.webp" data-cursor="View"><img loading="lazy" src="images/hero%20of%20hyderabad.webp" alt="Heroes of Hyderabad campaign creative" width="900" height="1125"><span class="cap"><strong>Heroes of Hyderabad</strong><span>Event campaign</span></span></button>
+        <button class="piece" type="button" data-image="images/If%20you%20are%20driving%20change%20and%20making%20Impact%20(1).png" data-cursor="View"><img loading="lazy" src="images/If%20you%20are%20driving%20change%20and%20making%20Impact%20(1).png" alt="Heroes of Hyderabad, driving impact creative" width="1122" height="1402"><span class="cap"><strong>Driving Impact</strong><span>Campaign</span></span></button>
+        <button class="piece" type="button" data-image="images/www.heroesofhyderabad.com.webp" data-cursor="View"><img loading="lazy" src="images/www.heroesofhyderabad.com.webp" alt="Heroes of Hyderabad website announcement" width="900" height="1200"><span class="cap"><strong>Heroes of Hyderabad — Web</strong><span>Digital · Event</span></span></button>
+        <button class="piece" type="button" data-image="images/sravanti%20chekragari.webp" data-cursor="View"><img loading="lazy" src="images/sravanti%20chekragari.webp" alt="Jury poster, Sravanti Chekragari" width="900" height="1125"><span class="cap"><strong>Sravanti Chekragari</strong><span>Personal brand</span></span></button>
+      </div>
+    </div>
+
+    <h3 class="sub-title">Websites</h3>
+    <ul class="sites">
+      <li><a href="https://aibot-amar-proj.vercel.app/" target="_blank" rel="noopener noreferrer" data-cursor="Visit"><span class="site-name">AIBOT</span><span class="site-kind">AI product website</span><span class="site-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://frontend-amar-proj.vercel.app/" target="_blank" rel="noopener noreferrer" data-cursor="Visit"><span class="site-name">LaunchPad</span><span class="site-kind">Digital product</span><span class="site-arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://indiainclusivesummit.vercel.app/" target="_blank" rel="noopener noreferrer" data-cursor="Visit"><span class="site-name">India Inclusion Summit</span><span class="site-kind">Event platform</span><span class="site-arrow" aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
+
+  <!-- 9. Process: stacking cards -->
+  <section class="process" data-theme="light" aria-labelledby="process-title">
+    <div class="section-top">
+      <p class="eyebrow">Process</p>
+      <h2 class="display" id="process-title"><span class="line"><span>How a project</span></span><span class="line"><span>runs.</span></span></h2>
+    </div>
+    <ol class="stack">
+      <li class="stack-card" style="--c:#141414;--t:#f5f3ee"><span class="stack-num">01</span><div><h3>Decode</h3><p>We audit where the brand stands today: audience, competitors, and what it is actually saying.</p></div></li>
+      <li class="stack-card" style="--c:#ff9000;--t:#141414"><span class="stack-num">02</span><div><h3>Architect</h3><p>Positioning, brand architecture and the identity system, agreed before anything is produced.</p></div></li>
+      <li class="stack-card" style="--c:#e6e1d6;--t:#141414"><span class="stack-num">03</span><div><h3>Create</h3><p>Content, campaigns, films and websites, made by the same team that wrote the strategy.</p></div></li>
+      <li class="stack-card" style="--c:#24231f;--t:#f5f3ee"><span class="stack-num">04</span><div><h3>Measure</h3><p>A live dashboard and a dedicated analyst report what is working, every week.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- 10. Tools -->
+  <section class="tools" data-theme="light" id="tools" aria-labelledby="tools-title">
+    <div class="section-top">
+      <p class="eyebrow">For clients</p>
+      <h2 class="display" id="tools-title"><span class="line"><span>Two tools we</span></span><span class="line"><span>built for you.</span></span></h2>
+    </div>
+    <div class="tool-grid">
+      <a class="tool tool-accent" href="brand-dna.html" data-cursor="Start">
+        <span class="tool-tag">Free · about 3 minutes</span>
+        <span class="tool-name">Brand DNA report</span>
+        <span class="tool-copy">Upload your logo and answer a few questions. Get your archetype, the read on your colours and personality, and a score across six strands.</span>
+        <span class="tool-go">Get your Brand DNA <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="tool tool-ink" href="login.html" data-cursor="Log in">
+        <span class="tool-tag">For retained clients</span>
+        <span class="tool-name">Client dashboard</span>
+        <span class="tool-copy">Every post, video and campaign we ship, tracked in one private dashboard, with notes from the analyst assigned to your account.</span>
+        <span class="tool-go">Client login <i aria-hidden="true">→</i></span>
+      </a>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section class="section contact" id="contact" aria-labelledby="contact-title">
-    <div class="wrap contact-grid">
+  <!-- 11. Studio -->
+  <section class="studio" data-theme="light" id="studio" aria-labelledby="studio-title">
+    <div class="studio-media"><img src="images/studio-mark.webp" alt="Frog Studios logo" width="1000" height="1000" loading="lazy" decoding="async"></div>
+    <div class="studio-copy">
+      <p class="eyebrow">The studio</p>
+      <h2 class="display" id="studio-title"><span class="line"><span>Small on</span></span><span class="line"><span>purpose.</span></span></h2>
+      <p class="studio-lede">The people you meet in the first call are the people who do the work. Strategy, design, film and digital sit in one room, so the brand, its content and its website come out as one system.</p>
+      <dl class="facts">
+        <div><dt>Based in</dt><dd>Hyderabad, India</dd></div>
+        <div><dt>Working with</dt><dd>Clients across India</dd></div>
+        <div><dt>Founder</dt><dd>Amarnath Mishra</dd></div>
+        <div><dt>Co-founder</dt><dd>Payal Choudhary</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 12. Contact -->
+  <section class="contact" data-theme="dark" id="contact" aria-labelledby="contact-title">
+    <div class="contact-marquee" aria-hidden="true"><div class="contact-marquee-track"><span>Start a project —&nbsp;</span><span>Start a project —&nbsp;</span><span>Start a project —&nbsp;</span><span>Start a project —&nbsp;</span></div></div>
+    <div class="contact-grid">
       <div class="contact-intro">
-        <h2 class="h2" id="contact-title">Start a project</h2>
-        <p class="lede">Tell us about the brand and what you need. We reply within one working day.</p>
-        <dl class="contact-details">
-          <div><dt>Email</dt><dd><a href="mailto:frogstudiozz@gmail.com">frogstudiozz@gmail.com</a></dd></div>
-          <div><dt>Studio</dt><dd>Hyderabad, India</dd></div>
-        </dl>
+        <h2 class="display" id="contact-title"><span class="line"><span>Let's talk.</span></span></h2>
+        <p>Tell us about the brand and what you need. We reply within one working day.</p>
+        <a class="contact-mail" href="mailto:frogstudiozz@gmail.com" data-hover>frogstudiozz@gmail.com</a>
       </div>
       <form class="form" id="contactForm" novalidate>
         <div class="form-row">
@@ -349,7 +346,7 @@
           <label class="field"><span>Industry</span><input name="industry" placeholder="e.g. Hospitality, Fashion, Tech"></label>
           <label class="field"><span>City</span><input name="city" autocomplete="address-level2" placeholder="e.g. Hyderabad"></label>
         </div>
-        <label class="field"><span>What do you want to achieve?</span><textarea name="objectives" rows="4" placeholder="e.g. launch a new brand, grow footfall, build an online presence"></textarea></label>
+        <label class="field"><span>What do you want to achieve?</span><textarea name="objectives" rows="3" placeholder="e.g. launch a new brand, grow footfall, build an online presence"></textarea></label>
         <fieldset class="field checks">
           <legend>Services you need *</legend>
           <label class="check"><input type="checkbox" name="services" value="Brand Identity"><span>Brand identity</span></label>
@@ -364,7 +361,7 @@
           <select name="budget"><option value="">Select a range</option><option>Under ₹25,000</option><option>₹25,000 – ₹50,000</option><option>₹50,000 – ₹1,00,000</option><option>₹1,00,000 – ₹3,00,000</option><option>₹3,00,000+</option><option>Let’s discuss</option></select>
         </label>
         <div class="form-foot">
-          <button class="btn btn-accent" type="submit">Send brief</button>
+          <button class="pill-btn pill-accent" type="submit" data-magnetic><span>Send brief</span></button>
           <p class="form-legal">By sending this you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
         </div>
         <p class="status" id="status" role="status" aria-live="polite"></p>
@@ -374,27 +371,26 @@
 
 </main>
 
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <img class="logo-light" src="images/logo-header-light.png" alt="Frog Studios" width="333" height="117" loading="lazy">
-      <img class="logo-dark" src="images/logo-header-dark.png" alt="" aria-hidden="true" width="333" height="117" loading="lazy">
-      <p>Independent brand and content studio, Hyderabad.</p>
-    </div>
-    <nav aria-label="Studio"><h2>Studio</h2><a href="#work">Work</a><a href="#services">Services</a><a href="#studio">About</a><a href="#contact">Contact</a></nav>
-    <nav aria-label="Platform"><h2>Platform</h2><a href="brand-dna.html">Brand DNA</a><a href="login.html">Client login</a></nav>
-    <nav aria-label="Legal"><h2>Legal</h2><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
-    <div><h2>Contact</h2><a href="mailto:frogstudiozz@gmail.com">frogstudiozz@gmail.com</a><p>Hyderabad, India</p></div>
+<footer class="site-footer" data-theme="dark">
+  <div class="footer-top">
+    <nav aria-label="Studio"><h2>Studio</h2><a href="#work" data-hover>Work</a><a href="#services" data-hover>Services</a><a href="#studio" data-hover>About</a><a href="#contact" data-hover>Contact</a></nav>
+    <nav aria-label="Platform"><h2>Platform</h2><a href="brand-dna.html" data-hover>Brand DNA</a><a href="login.html" data-hover>Client login</a></nav>
+    <nav aria-label="Legal"><h2>Legal</h2><a href="terms.html" data-hover>Terms</a><a href="privacy.html" data-hover>Privacy</a></nav>
+    <div><h2>Say hello</h2><a href="mailto:frogstudiozz@gmail.com" data-hover>frogstudiozz@gmail.com</a><p>Hyderabad, India</p></div>
   </div>
-  <div class="wrap footer-base"><p>© 2026 Frog Studios</p><a href="#top">Back to top</a></div>
+  <p class="footer-word" aria-hidden="true">Frog Studios</p>
+  <div class="footer-base"><p>© 2026 Frog Studios</p><a href="#top" data-hover id="toTop">Back to top ↑</a></div>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer" hidden>
-  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">Close</button>
+  <button class="lightbox-close" id="lightboxClose" type="button">Close</button>
   <video id="lightboxVideo" controls playsinline hidden></video>
   <img id="lightboxImage" alt="" hidden>
 </div>
 
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/home.js" defer></script>
 </body>
 </html>
