@@ -5,7 +5,7 @@
 .lede{font-size:clamp(17px,1.6vw,21px);max-width:620px}
 .dna-gets{list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
 .dna-gets li{border-bottom:1px solid var(--line);padding:12px 0;font-weight:700;font-size:14px;display:flex;gap:16px}
-.dna-gets b{font:500 13px/1.8 var(--font);color:var(--orange-ink)}
+.dna-gets b{font:11px/1.8 "Courier New",monospace;color:var(--orange-ink)}
 @media(max-width:860px){.dna-hero-grid{grid-template-columns:1fr}}
 
 /* animated double helix */
@@ -21,8 +21,8 @@
 
 .dna-form-wrap{padding:56px 0}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
-.steps li{border-top:3px solid var(--line);padding-top:10px;font-weight:600;font-size:13px;color:var(--muted);transition:color .3s,border-color .3s}
-.steps li span{display:block;font:500 13px var(--font);margin-bottom:2px}
+.steps li{border-top:3px solid var(--line);padding-top:10px;font-weight:800;font-size:13px;color:var(--muted);transition:color .3s,border-color .3s}
+.steps li span{display:block;font:11px "Courier New",monospace;margin-bottom:2px}
 .steps li.on{border-color:var(--orange);color:var(--text)}
 .dna-form{display:grid;gap:20px;padding:30px}
 .dna-form fieldset{border:0;display:grid;gap:18px}
@@ -42,7 +42,7 @@
 .chips input:focus-visible+span{outline:2px solid var(--orange-ink)}
 .chips input:disabled+span{opacity:.4;cursor:not-allowed}
 .sliders{display:grid;gap:22px;margin-top:8px}
-.slider{display:grid;grid-template-columns:110px 1fr 110px;gap:14px;align-items:center;font-weight:600;font-size:13px}
+.slider{display:grid;grid-template-columns:110px 1fr 110px;gap:14px;align-items:center;font-weight:800;font-size:13px}
 .slider span:last-child{text-align:right}
 .slider input{width:100%;accent-color:var(--orange)}
 @media(max-width:600px){.slider{grid-template-columns:1fr 1fr}.slider input{grid-column:1/-1;grid-row:2}}
@@ -65,13 +65,13 @@
 .dial .track{fill:none;stroke:var(--line);stroke-width:12}
 .dial .val{fill:none;stroke:var(--orange);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
 .dial .n{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.dial .n b{font-size:56px;font-weight:600;letter-spacing:-.03em;line-height:1}
-.dial .n small{display:block;font:500 12px var(--font);color:var(--muted)}
-.tier{font-size:30px;font-weight:600;letter-spacing:-.02em}
+.dial .n b{font-size:56px;font-weight:900;letter-spacing:-.06em;line-height:1}
+.dial .n small{display:block;font:10px "Courier New",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.tier{font-size:30px;font-weight:900;letter-spacing:-.04em}
 .rep-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:18px}
 .span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}
 @media(max-width:900px){.rep-grid>*{grid-column:span 12!important}.score-card,.rep-head{grid-template-columns:1fr}}
-.arch-name{font-size:clamp(34px,4vw,52px);font-weight:600;letter-spacing:-.03em;line-height:1.02}
+.arch-name{font-size:clamp(34px,4vw,52px);font-weight:900;letter-spacing:-.06em;line-height:.95;text-transform:uppercase}
 .arch-motto{font-style:italic;color:var(--muted);margin:8px 0 14px}
 .blend{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:14px 0 6px}
 .blend i{display:block;background:var(--orange)}
@@ -80,46 +80,46 @@
 .strand{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .strand:last-child{border-bottom:0}
 .strand b{font-size:14px}
-.strand .sc{font-weight:600;font-variant-numeric:tabular-nums}
+.strand .sc{font-weight:900;font-variant-numeric:tabular-nums}
 .strand .meter{grid-column:1/-1;height:8px;background:var(--bg-2);border-radius:4px;overflow:hidden}
 .strand .meter i{display:block;height:100%;background:var(--series);border-radius:0 4px 4px 0;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .strand p{grid-column:1/-1;font-size:13px;color:var(--muted)}
 .swatches{display:flex;gap:2px;height:110px;border-radius:12px;overflow:hidden;margin-bottom:14px}
-.swatches div{display:flex;align-items:flex-end;padding:8px;font:500 12px var(--font);min-width:42px}
+.swatches div{display:flex;align-items:flex-end;padding:8px;font:10px "Courier New",monospace;text-transform:uppercase;min-width:42px}
 .logo-box{display:grid;place-items:center;height:110px;border:1px solid var(--line);border-radius:12px;margin-bottom:14px;background:repeating-conic-gradient(var(--bg-2) 0 25%,transparent 0 50%) 0 0/16px 16px}
 .logo-box img{max-height:84px;max-width:80%;object-fit:contain}
 .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
 .kv div{border:1px solid var(--line);border-radius:10px;padding:10px}
-.kv small{display:block;font:500 12px var(--font);color:var(--muted)}
+.kv small{display:block;font:10px "Courier New",monospace;text-transform:uppercase;color:var(--muted);letter-spacing:.08em}
 .kv b{font-size:14px}
 .bullets{list-style:none;display:grid;gap:10px;font-size:14px}
 .bullets li{padding-left:22px;position:relative}
 .bullets li::before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:2px;background:var(--orange)}
 .pmap{display:grid;gap:16px}
-.pmap .ax{display:grid;grid-template-columns:100px 1fr 100px;gap:12px;align-items:center;font-size:12px;font-weight:600}
+.pmap .ax{display:grid;grid-template-columns:100px 1fr 100px;gap:12px;align-items:center;font-size:12px;font-weight:800}
 .pmap .ax span:last-child{text-align:right}
 .pmap .rail{position:relative;height:4px;background:var(--line);border-radius:2px}
 .pmap .rail i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--orange);border:3px solid var(--card);transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--orange)}
 .checks{list-style:none;display:grid;gap:10px}
 .checks li{display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:14px}
-.checks .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff}
+.checks .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff}
 .checks .ic.y{background:var(--ok)}
 .checks .ic.n{background:var(--bad)}
 .checks small{display:block;color:var(--muted);font-size:12px}
-.voice-line{font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.15;border-left:4px solid var(--orange);padding-left:16px;margin:12px 0 16px}
+.voice-line{font-size:22px;font-weight:900;letter-spacing:-.03em;line-height:1.15;border-left:4px solid var(--orange);padding-left:16px;margin:12px 0 16px}
 .words{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px}
-.words b{display:block;font:500 12px var(--font);color:var(--muted);margin-bottom:6px}
+.words b{display:block;font:10px "Courier New",monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
 
 .locked-zone{margin-top:46px;border-top:1px solid var(--line);padding-top:40px}
 .locked-head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:22px}
-.locked-head h3{font-size:clamp(32px,4.4vw,60px);font-weight:600;letter-spacing:-.03em;line-height:1.02}
+.locked-head h3{font-size:clamp(32px,4.4vw,60px);font-weight:900;letter-spacing:-.06em;line-height:.92;text-transform:uppercase}
 .locked-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:900px){.locked-grid{grid-template-columns:1fr}.locked-head{grid-template-columns:1fr}}
 .lock{position:relative;overflow:hidden;min-height:210px;border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--card)}
 .lock .fake{filter:blur(5px);opacity:.55;user-select:none;pointer-events:none;display:grid;gap:8px;margin-top:14px}
 .lock .fake i{display:block;height:10px;border-radius:4px;background:var(--line)}
 .lock .badge{position:absolute;top:16px;right:16px;font-size:16px}
-.lock h4{font-size:17px;font-weight:600;letter-spacing:-.02em;padding-right:26px}
+.lock h4{font-size:17px;font-weight:900;letter-spacing:-.02em;padding-right:26px}
 .lock p{font-size:13px;color:var(--muted);margin-top:6px;position:relative;z-index:1}
 .lock.open .fake{display:none}
 .unlock-band{margin-top:18px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--text);color:var(--bg);border-radius:var(--radius);padding:26px 28px}
