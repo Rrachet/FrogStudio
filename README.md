@@ -32,7 +32,7 @@ Run the tests with `cd backend && mvn test`.
 ### Deploying
 
 * **Render + Supabase (recommended):** `render.yaml` creates a Docker web service built from `Dockerfile`, which serves the site and the API from one origin. The database is Supabase Postgres: set `DATABASE_URL` to the project's **Session pooler** connection string (Supabase dashboard → Connect; port 5432, `?sslmode=require`). `DB_SCHEMA=frog` keeps every platform table in a `frog` schema, so the platform can share a Supabase project with other apps; Flyway creates the schema and tables on first start. Also set `ADMIN_EMAIL` and `ADMIN_PASSWORD`. `JWT_SECRET` is generated for you.
-* **Keeping the site on Netlify:** deploy the platform on Render as above, then uncomment the `/api/*` proxy in `netlify.toml`, so Brand DNA, login and the dashboards reach the Java API.
+* **Live:** the platform runs at https://frog-studios.onrender.com. Netlify (`netlify.toml`) and Vercel (`vercel.json`) serve the static site and proxy `/api/*` to it, so Brand DNA, login and the dashboards work on those domains too. The contact form keeps using each host's own `/api/submit-form` function. On Render's free plan the service sleeps when idle, so the first API call after a quiet spell can take about a minute.
 
 All settings are documented in `.env.example` and `backend/src/main/resources/application.yml`.
 
