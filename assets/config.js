@@ -1,6 +1,9 @@
 // Where the Frog Studios platform API lives.
-// Empty string = same origin (the Spring Boot server serves the site and the API together).
-// If the static site is hosted elsewhere (e.g. Netlify) and the API on Render, set the API URL here,
-// e.g. 'https://frog-studios.onrender.com', and add the site's origin to CORS_ALLOWED_ORIGINS.
-// Netlify and Vercel proxy /api/* to Render (netlify.toml, vercel.json), so this stays empty there.
-window.FROG_API_BASE = window.FROG_API_BASE || '';
+// Empty string = same origin: the Spring Boot server (frog-studios.onrender.com) serves the site
+// and the API together, and Netlify/Vercel proxy /api/* to it (netlify.toml, vercel.json).
+// The free static copy of the site (frogstudio.onrender.com) has no proxy, so it calls the API
+// directly; that origin is listed in the backend's CORS_ALLOWED_ORIGINS.
+(function () {
+  var direct = { 'frogstudio.onrender.com': 'https://frog-studios.onrender.com' };
+  window.FROG_API_BASE = window.FROG_API_BASE || direct[location.hostname] || '';
+})();
