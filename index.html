@@ -140,7 +140,7 @@ html,body{width:100%;max-width:100%;overflow-x:clip}*{min-width:0}iframe,video,i
 @media(prefers-reduced-motion:reduce){.pf-card,.pf-dial circle.v,.pf-strands i:after,.pf-bars i{transition:none}}
 </style>
 <script>document.addEventListener('DOMContentLoaded',function(){var s=document.getElementById('platform');if(!s)return;if(!('IntersectionObserver'in window)){s.classList.add('in');return;}var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.add('in');io.disconnect();}},{threshold:.2});io.observe(s);});</script>
-</head>
+<script src="/assets/config.js"></script></head>
 <body>
 <header><div class="container nav"><a class="brand" href="#top"><img class="brand-logo brand-logo-light" src="images/logo-header-light.png" alt="Frog Studios"><img class="brand-logo brand-logo-dark" src="images/logo-header-dark.png" alt="" aria-hidden="true"></a><nav class="links"><span class="jr"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">Studio</a></span><a class="nav-dna" href="brand-dna.html">Brand DNA <b>Free</b></a><a class="nav-login" href="login.html">Client login</a><a class="cta" href="#contact">Start a project ↗</a></nav><button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu"><span class="mm-bars" aria-hidden="true"><i></i><i></i></span></button></div></header>
 <div class="mm-scrim" aria-hidden="true"></div><div class="mm-layers" aria-hidden="true"><i></i><i></i></div><div class="mobile-menu" id="mobileMenu" hidden role="dialog" aria-modal="true" aria-label="Navigation"><nav class="mm-inner"><ul class="mm-list"><li class="mm-item"><a href="#work" data-n="01"><span>Work</span></a></li><li class="mm-item"><a href="#services" data-n="02"><span>Services</span></a></li><li class="mm-item"><a href="#about" data-n="03"><span>Studio</span></a></li><li class="mm-item"><a href="brand-dna.html" data-n="04"><span>Brand DNA</span></a></li><li class="mm-item"><a href="login.html" data-n="05"><span>Client login</span></a></li><li class="mm-item"><a href="#contact" data-n="06"><span>Start a project ↗</span></a></li></ul><div class="mm-foot"><span class="mono">Frog Studios</span><a class="mono" href="mailto:frogstudiozz@gmail.com">frogstudiozz@gmail.com</a></div></nav></div>
@@ -555,7 +555,7 @@ form?.addEventListener('submit',async e=>{
   }
   const payload=data;
   try{
-    const response=await fetch('/api/submit-form',{
+    const response=await fetch((window.FROG_API_BASE||'')+'/api/submit-form',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify(payload)
